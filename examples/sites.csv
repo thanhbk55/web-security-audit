@@ -1,0 +1,5 @@
+url,label,dkim_selector
+https://www.example.co.jp/,コーポレートサイト,google
+shop.example.jp,オンラインショップ,
+blog.example.org,公式ブログ,
+www.example.ne.jp,キャンペーンサイト,

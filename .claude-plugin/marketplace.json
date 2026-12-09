@@ -1,0 +1,14 @@
+{
+  "name": "web-security-audit",
+  "owner": { "name": "web-security-audit contributors" },
+  "metadata": {
+    "description": "External security-configuration audits for websites: TLS, HTTP headers, cookies, e-mail authentication, DNS and domain health, with client-ready reports in eight languages."
+  },
+  "plugins": [
+    {
+      "name": "web-security-audit",
+      "source": "./",
+      "description": "Audit the externally visible security configuration of websites and produce client-ready reports in eight languages and four templates."
+    }
+  ]
+}
