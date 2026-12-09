@@ -168,14 +168,16 @@ export async function startWorld() {
     'expired.test': tls.createSecureContext({ key: pem('expired.key'), cert: `${pem('expired.crt')}\n${pem('intermediate.crt')}` }),
     'wronghost.test': tls.createSecureContext({ key: pem('wronghost.key'), cert: `${pem('wronghost.crt')}\n${pem('intermediate.crt')}` }),
     'selfsigned.test': tls.createSecureContext({ key: pem('selfsigned.key'), cert: pem('selfsigned.crt') }),
-    'incomplete.test': tls.createSecureContext({ key: pem('good.key'), cert: pem('good.crt') }),
   };
   const SNICallback = (name, cb) => cb(null, contexts[name] ?? undefined);
 
   const plain = http.createServer((req, res) => handler(req, res, false));
   const modern = https.createServer({ key: pem('good.key'), cert: chain, minVersion: 'TLSv1.2', SNICallback }, (req, res) => handler(req, res, true));
   const legacy = https.createServer({ key: pem('good.key'), cert: chain, minVersion: 'TLSv1', maxVersion: 'TLSv1.2', ciphers: 'DEFAULT:@SECLEVEL=0' }, (req, res) => handler(req, res, true));
-  for (const server of [modern, legacy]) server.on('tlsClientError', () => {});
+  // incomplete.test has a server of its own: behind SNI on the shared server, older OpenSSL
+  // versions (Node 20 and 22) still send the default context's intermediate certificate.
+  const incomplete = https.createServer({ key: pem('good.key'), cert: pem('good.crt'), minVersion: 'TLSv1.2' }, (req, res) => handler(req, res, true));
+  for (const server of [modern, legacy, incomplete]) server.on('tlsClientError', () => {});
 
   const whois = net.createServer((socket) => {
     socket.on('error', () => {});
@@ -187,7 +189,7 @@ export async function startWorld() {
   });
   state.whoisQueries = [];
 
-  const [httpPort, httpsPort, legacyPort, whoisPort] = await Promise.all([listen(plain), listen(modern), listen(legacy), listen(whois)]);
+  const [httpPort, httpsPort, legacyPort, incompletePort, whoisPort] = await Promise.all([listen(plain), listen(modern), listen(legacy), listen(incomplete), listen(whois)]);
 
   // Registry data. Dates are relative to "now" so the fixtures never go stale.
   const rdap = (expiresInDays, status) => ({
@@ -204,7 +206,7 @@ export async function startWorld() {
   const mapPort = (host, port) => {
     if (port === 43) return whoisPort;
     if (port === 80) return httpPort;
-    if (port === 443) return host === 'legacy.test' ? legacyPort : httpsPort;
+    if (port === 443) return { 'legacy.test': legacyPort, 'incomplete.test': incompletePort }[host] ?? httpsPort;
     return port;
   };
   const makeResolver = () => {
@@ -216,14 +218,14 @@ export async function startWorld() {
   return {
     dns,
     state,
-    ports: { httpPort, httpsPort, legacyPort, whoisPort },
+    ports: { httpPort, httpsPort, legacyPort, incompletePort, whoisPort },
     mapPort,
     makeResolver,
     /** Options for auditSite() that route everything into this world. */
     auditOptions: (extra = {}) => ({ resolver: makeResolver(), allowPrivate: true, mapPort, ca: [TEST_CA], delayMs: 0, timeoutMs: 4000, ...extra }),
     close: async () => {
       await dns.close();
-      await Promise.all([plain, modern, legacy, whois].map((server) => new Promise((resolve) => {
+      await Promise.all([plain, modern, legacy, incomplete, whois].map((server) => new Promise((resolve) => {
         server.closeAllConnections?.();
         server.close(() => resolve());
       })));
