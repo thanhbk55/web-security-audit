@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web Security Audit"
+  short_description: "Check a website's TLS, headers, e-mail and DNS security settings"
+  default_prompt: "Check the security configuration of example.com and summarise what to fix first."
+policy:
+  allow_implicit_invocation: true

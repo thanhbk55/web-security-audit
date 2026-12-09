@@ -1,0 +1,19 @@
+{
+  "name": "web-security-audit",
+  "version": "0.1.0",
+  "description": "Audit the externally visible security configuration of websites (TLS, headers, cookies, e-mail authentication, DNS, domain) and produce client-ready reports in eight languages and four templates.",
+  "license": "MIT",
+  "homepage": "https://thanhbk55.github.io/web-security-audit/",
+  "repository": "https://github.com/thanhbk55/web-security-audit",
+  "keywords": [
+    "security",
+    "audit",
+    "tls",
+    "dmarc",
+    "security-headers",
+    "dns"
+  ],
+  "author": {
+    "name": "web-security-audit contributors"
+  }
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="generator" content="web-security-audit">
+<title>Báo cáo cấu hình bảo mật website: www.example.co.jp</title>
+<style>
+:root{--ink:#17212f;--muted:#5a6575;--line:#dde3ea;--soft:#f4f6f9;--paper:#fff;--accent:#1d4f7c;
+--issue:#b42318;--issue-bg:#fef3f2;--risk:#b54708;--risk-bg:#fff4e8;--rec:#1a5fb4;--rec-bg:#eef5ff;
+--pass:#0b6b43;--pass-bg:#eaf7f0;--unv:#4b5565;--unv-bg:#f1f3f6;--info:#3f4a8a;--info-bg:#f0f2fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;line-height:1.8}
+html:lang(ko) body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;word-break:keep-all}
+html:lang(zh) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.75}
+.page{max-width:980px;margin:0 auto;background:var(--paper);padding:0 56px 48px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.cover{border-top:6px solid var(--accent);padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-height:36px;margin-bottom:28px;font-weight:650;font-size:16px;color:var(--ink)}
+.brand img{max-height:44px;max-width:200px}
+.doc-type{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+html:lang(ja) .doc-type,html:lang(ko) .doc-type,html:lang(zh) .doc-type{letter-spacing:.06em}
+h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.site-label{margin:6px 0 0;color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:26px 0 0;padding:0}
+.meta div{min-width:0}
+.meta dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.meta dd{margin:2px 0 0;overflow-wrap:anywhere}
+section{padding-top:34px}
+h2{margin:0 0 16px;font-size:20px;line-height:1.3;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{margin:30px 0 4px;font-size:16.5px}
+h4{margin:0;font-size:15.5px;line-height:1.4}
+h5{margin:14px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+code{overflow-wrap:anywhere}
+pre{margin:8px 0 0;padding:12px 14px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.verdict{border-left:5px solid var(--unv);background:var(--unv-bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.verdict-title{margin:0 0 2px;font-size:19px;font-weight:700}
+.verdict p:last-child{margin:0}
+.verdict--action_required{border-color:var(--issue);background:var(--issue-bg)}.verdict--action_required .verdict-title{color:var(--issue)}
+.verdict--attention_recommended{border-color:var(--risk);background:var(--risk-bg)}.verdict--attention_recommended .verdict-title{color:var(--risk)}
+.verdict--minor_improvements{border-color:var(--rec);background:var(--rec-bg)}.verdict--minor_improvements .verdict-title{color:var(--rec)}
+.verdict--no_issues_found{border-color:var(--pass);background:var(--pass-bg)}.verdict--no_issues_found .verdict-title{color:var(--pass)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:18px 0 6px;padding:0}
+.tile{border:1px solid var(--line);border-top:4px solid var(--unv);border-radius:8px;padding:12px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile--issue{border-top-color:var(--issue)}.tile--issue b{color:var(--issue)}
+.tile--risk{border-top-color:var(--risk)}.tile--risk b{color:var(--risk)}
+.tile--recommendation{border-top-color:var(--rec)}.tile--recommendation b{color:var(--rec)}
+.tile--pass{border-top-color:var(--pass)}.tile--pass b{color:var(--pass)}
+.tile.is-zero b{color:var(--muted)}
+.notice{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:13.5px}
+.notes{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:8px}
+.notes h3{margin:0 0 8px}.notes ul{margin:0 0 10px;padding-left:20px}
+.wide{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap,td.key{white-space:nowrap}
+.item-title{font-weight:650}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.7;white-space:nowrap;border:1px solid transparent}
+.pill--issue{color:var(--issue);background:var(--issue-bg);border-color:#f5c6c0}
+.pill--risk{color:var(--risk);background:var(--risk-bg);border-color:#f6d3a8}
+.pill--recommendation{color:var(--rec);background:var(--rec-bg);border-color:#c3dafb}
+.pill--pass{color:var(--pass);background:var(--pass-bg);border-color:#b9e3cd}
+.pill--unverified,.pill--not_applicable{color:var(--unv);background:var(--unv-bg);border-color:#d5dae2}
+.pill--info{color:var(--info);background:var(--info-bg);border-color:#cfd5f2}
+.prio{display:inline-block;min-width:30px;text-align:center;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;background:var(--unv)}
+.prio--P1{background:var(--issue)}.prio--P2{background:var(--risk)}.prio--P3{background:#5d6b7e}
+.cat-desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.finding{border:1px solid var(--line);border-left:5px solid var(--unv);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.finding--issue{border-left-color:var(--issue)}.finding--risk{border-left-color:var(--risk)}.finding--recommendation{border-left-color:var(--rec)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.lead{margin:6px 0 4px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.cols>div{min-width:0}
+.evidence{margin:0;display:grid;grid-template-columns:1fr;gap:6px}
+.evidence dt{font-size:12.5px;color:var(--muted)}
+.evidence dd{margin:0}
+.evidence code{display:block;background:#f6f8fa;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.when{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.eg{margin:10px 0 0}
+.refs{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.delta{list-style:none;margin:0 0 14px;padding:0}
+.delta li{padding:8px 0;border-bottom:1px solid var(--line)}
+.delta-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:650}
+.mark{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;color:#fff;font-size:13px;font-weight:700;background:var(--unv)}
+.mark--resolved{background:var(--pass)}.mark--new{background:var(--issue)}.mark--changed{background:var(--risk)}
+.pill--new{color:var(--issue);background:#fff;border-color:var(--issue)}
+.finding.keep{break-inside:avoid;padding:12px 18px;margin-bottom:10px}.finding.keep .cols p{margin-bottom:0}.finding.keep h5{margin-top:8px}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px;background:#fff}
+.tags code{margin-left:auto;color:var(--muted)}
+.signoff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0;break-inside:avoid}
+.signoff dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.signoff dd{margin:0;height:24px;border-bottom:1px solid var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:14px 0 4px;padding:0}
+.tally b{margin-left:4px;font-variant-numeric:tabular-nums}
+h2 .prio{vertical-align:3px;margin-right:4px}
+h2 .count{color:var(--muted);font-weight:400}
+.brieflist{list-style:none;margin:0;padding:0}
+.brieflist li{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:4px 20px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.t-executive td{padding-top:7px;padding-bottom:7px}
+.t-executive .delta li{padding:5px 0}
+.pointer{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13.5px}
+.legend dd{margin:0}
+.limits{margin:0;padding-left:20px}
+.limits li{margin-bottom:6px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px}
+@media screen and (max-width:760px){.brieflist li{grid-template-columns:1fr}.signoff{grid-template-columns:1fr}.page{padding:0 20px 32px}.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}h1{font-size:26px}
+ .wide{-webkit-overflow-scrolling:touch}.wide.scroll table{min-width:660px}}
+@page{size:A4;margin:14mm 13mm}
+@media print{body{background:#fff;font-size:9.5pt;line-height:1.5}html:lang(ja) body,html:lang(ko) body,html:lang(zh) body{line-height:1.65}.page{max-width:none;padding:0;box-shadow:none}
+ h1{font-size:24pt}h2{font-size:14pt;margin-bottom:10px}.finding{padding:10px 14px;margin-bottom:9px}.lead{font-size:10pt}pre,code{font-size:8pt}.cover{padding:22px 0 18px}.brand{margin-bottom:18px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wide{overflow:visible}table{font-size:9.5pt}h2,h3,h4,h5{break-after:avoid}tr,.verdict,.tile{break-inside:avoid}section{padding-top:16px}a{color:inherit;text-decoration:none}
+ .finding{break-inside:auto}.finding .tags,.finding h4,.finding .lead,.finding h5,.eg{break-after:avoid}pre,.evidence div,.refs,.when{break-inside:avoid}}
+:root{--accent:#1d4f7c}</style>
+</head>
+<body class="t-full">
+<div class="page">
+<header class="cover">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhbXBsZSBsb2dvIj4KICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbD0iIzFkNGY3YyIvPgogIDxwYXRoIGQ9Ik0xMiAyMy41bDcgNyAxMy0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt=""><span>Công ty TNHH Thiết kế Web Mẫu</span></div>
+<p class="doc-type">Báo cáo cấu hình bảo mật website</p>
+<h1>www.example.co.jp</h1>
+<p class="site-label">Website doanh nghiệp</p>
+<dl class="meta"><div><dt>Website được kiểm tra</dt><dd><code>https://www.example.co.jp/</code></dd></div><div><dt>Thời điểm kiểm tra</dt><dd>08/12/2026 01:30 UTC</dd></div><div><dt>Khách hàng</dt><dd>Công ty CP Thương mại Mẫu</dd></div><div><dt>Đơn vị thực hiện</dt><dd>Công ty TNHH Thiết kế Web Mẫu</dd></div><div><dt>Công nghệ nhận diện được</dt><dd>Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3</dd></div></dl>
+</header>
+<section id="summary">
+<h2>Tóm tắt tổng quan</h2>
+<div class="verdict verdict--attention_recommended"><p class="verdict-title">Khuyến nghị cải thiện</p><p>Không phát hiện vấn đề khẩn cấp, nhưng một số hạng mục nên được lên kế hoạch cải thiện.</p></div>
+<p>Đã thực hiện 41 hạng mục kiểm tra đối với www.example.co.jp. Vấn đề đã xác nhận: 2. Rủi ro tiềm ẩn: 1. Khuyến nghị: 13. Đạt: 17. Không thể xác minh: 0.</p>
+<ul class="tiles"><li class="tile tile--issue"><b>2</b><span>Vấn đề đã xác nhận</span></li><li class="tile tile--risk"><b>1</b><span>Rủi ro tiềm ẩn</span></li><li class="tile tile--recommendation"><b>13</b><span>Khuyến nghị</span></li><li class="tile tile--pass"><b>17</b><span>Đạt</span></li><li class="tile tile--unverified is-zero"><b>0</b><span>Không thể xác minh</span></li></ul>
+
+<div class="notes"><h3>Nhận xét của chuyên viên phân tích</h3><p>Website đã được cải thiện so với tháng trước: HTTP hiện đã chuyển hướng sang HTTPS và đã thiết lập địa chỉ nhận báo cáo DMARC.</p>
+<ul><li><strong>Bước tiếp theo:</strong> bổ sung thuộc tính <code>Secure</code> cho cookie phiên và bật HSTS trong cùng một đợt bảo trì, vì cả hai đều dựa trên việc website chỉ dùng HTTPS, điều hiện đã hoạt động ổn định.</li><li><strong>PHP 7.4</strong> là hạng mục cần lên kế hoạch: phiên bản này đã hết hỗ trợ bảo mật từ tháng 11/2022. Vui lòng xác nhận với nhà cung cấp hosting xem họ có tự áp dụng các bản vá hay không, và lên lịch nâng cấp lên phiên bản còn được hỗ trợ.</li></ul></div>
+</section>
+<section id="actions">
+<h2>Hành động đề xuất, theo thứ tự ưu tiên</h2>
+<div class="wide scroll"><table><thead><tr><th style="width:15%">Mức ưu tiên</th><th>Hạng mục kiểm tra</th><th style="width:16%">Lĩnh vực</th><th style="width:20%">Phân loại</th></tr></thead><tbody><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">Lên kế hoạch sớm</span></td>
+<td><span class="item-title">Thuộc tính Secure của cookie</span><br><span class="small">Các cookie có vẻ dùng để lưu phiên không có thuộc tính Secure: PHPSESSID.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--issue">Vấn đề đã xác nhận</span><br><span class="small muted">Mức độ nghiêm trọng: Trung bình</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">Lên kế hoạch sớm</span></td>
+<td><span class="item-title">Thành phần lỗi thời</span><br><span class="small">Số phiên bản do website công bố cho thấy có thành phần lỗi thời: PHP 7.4.33, Bootstrap 3.3.7. Nhà cung cấp đôi khi backport bản vá mà không đổi số phiên bản, vì vậy quý khách vui lòng xác nhận lại.</span></td>
+<td class="small">Phần mềm và nội dung website</td><td><span class="pill pill--risk">Rủi ro tiềm ẩn</span><br><span class="small muted">Mức độ nghiêm trọng: Trung bình</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">Lên kế hoạch sớm</span></td>
+<td><span class="item-title">DMARC (xử lý email giả mạo)</span><br><span class="small">DMARC đang ở chế độ giám sát (p=none): email giả mạo được báo cáo nhưng vẫn được chuyển tới người nhận.</span></td>
+<td class="small">Chống giả mạo email</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Trung bình</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">Lên kế hoạch sớm</span></td>
+<td><span class="item-title">Content Security Policy (CSP)</span><br><span class="small">Website không gửi Content-Security-Policy.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Trung bình</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">Lên kế hoạch sớm</span></td>
+<td><span class="item-title">HTTP Strict Transport Security (HSTS)</span><br><span class="small">Website không gửi header Strict-Transport-Security.</span></td>
+<td class="small">HTTPS và chứng chỉ</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Trung bình</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Các phiên bản TLS lỗi thời (1.0 / 1.1)</span><br><span class="small">Máy chủ vẫn chấp nhận TLS 1.0, TLS 1.1.</span></td>
+<td class="small">HTTPS và chứng chỉ</td><td><span class="pill pill--issue">Vấn đề đã xác nhận</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Thuộc tính SameSite của cookie</span><br><span class="small">Các cookie có vẻ dùng để lưu phiên không khai báo SameSite: PHPSESSID.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">CAA (tổ chức được phép cấp chứng chỉ)</span><br><span class="small">example.co.jp không có bản ghi CAA, nên bất kỳ tổ chức cấp chứng chỉ (CA) nào cũng có thể cấp chứng chỉ cho tên miền này.</span></td>
+<td class="small">DNS và tên miền</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">DNSSEC</span><br><span class="small">example.co.jp không được ký bằng DNSSEC.</span></td>
+<td class="small">DNS và tên miền</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">DKIM (ký số email)</span><br><span class="small">Khóa DKIM 1024 bit đang được công bố; khuyến nghị hiện nay là 2048 bit.</span></td>
+<td class="small">Chống giả mạo email</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">MTA-STS (chuyển phát email được mã hóa)</span><br><span class="small">example.co.jp có nhận email nhưng không công bố chính sách MTA-STS.</span></td>
+<td class="small">Chống giả mạo email</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Các header bảo mật lỗi thời</span><br><span class="small">Website gửi header lỗi thời: X-XSS-Protection.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Permissions-Policy</span><br><span class="small">Permissions-Policy không được thiết lập, trong khi trang tải script từ 2 host bên thứ ba.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">X-Content-Type-Options</span><br><span class="small">Website không gửi header X-Content-Type-Options.</span></td>
+<td class="small">Cơ chế bảo vệ của trình duyệt</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Subresource Integrity (SRI)</span><br><span class="small">2 trên tổng số 2 tài nguyên tải từ CDN công cộng không có thuộc tính integrity.</span></td>
+<td class="small">Phần mềm và nội dung website</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">Khi thuận tiện</span></td>
+<td><span class="item-title">Tiết lộ phiên bản phần mềm</span><br><span class="small">Website tiết lộ phiên bản phần mềm: PHP 7.4.33, WordPress 6.4.3.</span></td>
+<td class="small">Phần mềm và nội dung website</td><td><span class="pill pill--recommendation">Khuyến nghị</span><br><span class="small muted">Mức độ nghiêm trọng: Thấp</span></td></tr></tbody></table></div>
+</section>
+<section id="changes">
+<h2>Thay đổi so với lần kiểm tra trước</h2>
+<p class="muted">So sánh với lần kiểm tra ngày 10/11/2026.</p>
+
+<div class="delta-head"><span class="mark mark--resolved">✓</span>Đã xử lý (2)</div><ul class="delta"><li><span class="item-title">Thời hạn hiệu lực của chứng chỉ</span><br><span class="muted">Chứng chỉ có hiệu lực đến ngày 16/02/2027 (còn 69 ngày).</span></li><li><span class="item-title">Chuyển hướng từ HTTP sang HTTPS</span><br><span class="muted">Các yêu cầu HTTP không mã hóa được chuyển hướng sang HTTPS.</span></li></ul>
+<div class="delta-head"><span class="mark mark--new">!</span>Mới (1)</div><ul class="delta"><li><span class="item-title">Subresource Integrity (SRI)</span><br><span class="pill pill--recommendation">Khuyến nghị</span> 2 trên tổng số 2 tài nguyên tải từ CDN công cộng không có thuộc tính integrity.</li></ul>
+<div class="delta-head"><span class="mark mark--changed">↕</span>Có thay đổi (1)</div><ul class="delta"><li><span class="item-title">DMARC (xử lý email giả mạo)</span><br><span class="muted">Rủi ro tiềm ẩn (Trung bình) → </span><span class="pill pill--recommendation">Khuyến nghị</span> DMARC đang ở chế độ giám sát (p=none): email giả mạo được báo cáo nhưng vẫn được chuyển tới người nhận.</li></ul>
+
+<h3>Các thay đổi cấu hình ghi nhận được</h3><div class="wide scroll"><table><thead><tr><th style="width:24%"></th><th>Lần trước</th><th>Hiện tại</th></tr></thead><tbody><tr><td class="key"><code>email.dmarc</code></td><td>–</td><td><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></td></tr><tr><td class="key"><code>web.third-party-script-hosts</code></td><td><code>www.googletagmanager.com</code></td><td><code>maxcdn.bootstrapcdn.com, www.googletagmanager.com</code></td></tr></tbody></table></div>
+</section>
+<section id="areas">
+<h2>Kết quả theo lĩnh vực</h2>
+<div class="wide scroll"><table><thead><tr><th>Lĩnh vực</th><th class="num">Vấn đề đã xác nhận</th><th class="num">Rủi ro tiềm ẩn</th><th class="num">Khuyến nghị</th><th class="num">Đạt</th><th class="num">Không thể xác minh</th></tr></thead><tbody><tr><td><span class="item-title">HTTPS và chứng chỉ</span><br><span class="small muted">Người truy cập có đến được website qua kết nối được mã hóa và có chứng chỉ hợp lệ hay không.</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">8</td><td class="num">0</td></tr><tr><td><span class="item-title">Cơ chế bảo vệ của trình duyệt</span><br><span class="small muted">Các header phản hồi và thiết lập cookie chỉ dẫn cho trình duyệt cách bảo vệ người truy cập.</span></td><td class="num">1</td><td class="num">0</td><td class="num">5</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">Chống giả mạo email</span><br><span class="small muted">Các bản ghi DNS ngăn người khác gửi email dưới danh nghĩa tên miền.</span></td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr><tr><td><span class="item-title">DNS và tên miền</span><br><span class="small muted">Tình trạng đăng ký tên miền và cấu hình DNS của tên miền.</span></td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">Phần mềm và nội dung website</span><br><span class="small muted">Những gì website tiết lộ về phần mềm đang sử dụng, và mã bên thứ ba mà website tải về.</span></td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr></tbody></table></div>
+</section>
+<section id="details"><h2>Chi tiết các phát hiện</h2><h3>HTTPS và chứng chỉ</h3><p class="cat-desc">Người truy cập có đến được website qua kết nối được mã hóa và có chứng chỉ hợp lệ hay không.</p><article class="finding finding--recommendation" id="https-hsts">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Trung bình</strong></span><span><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</span></div>
+<h4>HTTP Strict Transport Security (HSTS)</h4>
+<p class="lead">Website không gửi header Strict-Transport-Security.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Phản hồi từ https://www.example.co.jp/</dt><dd><code>không có header Strict-Transport-Security</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>HSTS yêu cầu trình duyệt luôn dùng HTTPS khi truy cập website. Nếu không có HSTS, kẻ tấn công trên cùng mạng có thể chặn bắt yêu cầu đầu tiên, chưa được mã hóa, của người truy cập và giữ họ lại trên một phiên bản HTTP giả mạo của website.</p><h5>Hành động đề xuất</h5><p>Gửi header Strict-Transport-Security trong mọi phản hồi HTTPS, bắt đầu với max-age ngắn rồi nâng lên tối thiểu sáu tháng (thông thường là một năm) sau khi mọi thứ đã hoạt động tốt qua HTTPS. Chỉ thêm includeSubDomains khi mọi tên miền phụ đều hỗ trợ HTTPS.</p><p class="small muted eg">Ví dụ cho Apache</p><pre><code>Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc6797" rel="noopener noreferrer">RFC 6797: HTTP Strict Transport Security (HSTS)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" rel="noopener noreferrer">MDN: Strict-Transport-Security</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://hstspreload.org/" rel="noopener noreferrer">HSTS Preload List submission requirements</a></p>
+</article>
+<article class="finding finding--issue" id="tls-legacy-versions">
+<div class="tags"><span class="pill pill--issue">Vấn đề đã xác nhận</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Các phiên bản TLS lỗi thời (1.0 / 1.1)</h4>
+<p class="lead">Máy chủ vẫn chấp nhận TLS 1.0, TLS 1.1.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>TLS 1.0</dt><dd><code>có hỗ trợ</code></dd></div><div><dt>TLS 1.1</dt><dd><code>có hỗ trợ</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>TLS 1.0 và 1.1 đã chính thức bị khuyến cáo ngừng sử dụng từ năm 2021 và các trình duyệt hiện nay không còn dùng nữa. Việc tiếp tục bật các phiên bản này khiến những thuật toán mật mã đã biết là yếu vẫn có thể được dùng, đồng thời không đáp ứng các chuẩn tuân thủ như PCI DSS.</p><h5>Hành động đề xuất</h5><p>Đặt phiên bản giao thức tối thiểu là TLS 1.2 trên máy chủ web, bộ cân bằng tải hoặc CDN.</p><p class="small muted eg">Ví dụ cho Apache</p><pre><code>SSLProtocol -all +TLSv1.2 +TLSv1.3</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc8996" rel="noopener noreferrer">RFC 8996: Deprecating TLS 1.0 and TLS 1.1</a> · <a href="https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html" rel="noopener noreferrer">IPA / CRYPTREC「TLS暗号設定ガイドライン」</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" rel="noopener noreferrer">MDN: Transport Layer Security</a></p>
+</article>
+<h3>Cơ chế bảo vệ của trình duyệt</h3><p class="cat-desc">Các header phản hồi và thiết lập cookie chỉ dẫn cho trình duyệt cách bảo vệ người truy cập.</p><article class="finding finding--issue" id="cookies-secure">
+<div class="tags"><span class="pill pill--issue">Vấn đề đã xác nhận</span><span>Mức độ nghiêm trọng: <strong>Trung bình</strong></span><span><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</span></div>
+<h4>Thuộc tính Secure của cookie</h4>
+<p class="lead">Các cookie có vẻ dùng để lưu phiên không có thuộc tính Secure: PHPSESSID.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>không có Secure; HttpOnly; không có SameSite</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Cookie không có thuộc tính Secure cũng được gửi qua HTTP không mã hóa, nơi nó có thể bị chặn bắt. Với cookie đăng nhập, điều này đồng nghĩa với việc tài khoản bị chiếm quyền.</p><h5>Hành động đề xuất</h5><p>Thêm thuộc tính Secure cho mọi cookie, bắt đầu từ các cookie phiên và cookie đăng nhập.</p><p class="small muted eg">Ví dụ cho PHP</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">Ví dụ cho Apache</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" rel="noopener noreferrer">MDN: Set-Cookie</a> · <a href="https://www.ipa.go.jp/security/vuln/websecurity/about.html" rel="noopener noreferrer">IPA「安全なウェブサイトの作り方」</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Session Management</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-csp">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Trung bình</strong></span><span><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</span></div>
+<h4>Content Security Policy (CSP)</h4>
+<p class="lead">Website không gửi Content-Security-Policy.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Phản hồi từ https://www.example.co.jp/</dt><dd><code>không có header Content-Security-Policy</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Content Security Policy giới hạn những script và tài nguyên mà một trang được phép tải. Đây là lớp phòng vệ chính ở phía trình duyệt giúp khoanh vùng thiệt hại nếu kẻ tấn công chèn được script vào trang (cross-site scripting).</p><h5>Hành động đề xuất</h5><p>Định nghĩa một Content-Security-Policy chỉ cho phép những nguồn script mà website cần. Trước tiên hãy triển khai ở chế độ Report-Only, rà soát các báo cáo, sau đó mới chuyển sang thực thi. Nên ưu tiên dùng nonce hoặc hash thay cho &#39;unsafe-inline&#39;.</p><p class="small muted eg">Ví dụ cho Apache</p><pre><code>Header always set Content-Security-Policy-Report-Only &quot;default-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;self&#39;&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" rel="noopener noreferrer">MDN: Content Security Policy (CSP)</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Content Security Policy</a> · <a href="https://www.w3.org/TR/CSP3/" rel="noopener noreferrer">W3C: Content Security Policy Level 3</a></p>
+</article>
+<article class="finding finding--recommendation" id="cookies-samesite">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Thuộc tính SameSite của cookie</h4>
+<p class="lead">Các cookie có vẻ dùng để lưu phiên không khai báo SameSite: PHPSESSID.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>không có Secure; HttpOnly; không có SameSite</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>SameSite ngăn trình duyệt đính kèm cookie vào các yêu cầu do website khác kích hoạt, qua đó chặn tấn công giả mạo yêu cầu liên trang (cross-site request forgery). Không phải mọi trình duyệt đều áp dụng cùng một giá trị mặc định.</p><h5>Hành động đề xuất</h5><p>Đặt SameSite=Lax (hoặc Strict) cho các cookie phiên. Chỉ dùng SameSite=None; Secure cho những cookie buộc phải hoạt động trong ngữ cảnh cross-site.</p><p class="small muted eg">Ví dụ cho PHP</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">Ví dụ cho Apache</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value" rel="noopener noreferrer">MDN: Set-Cookie SameSite attribute</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Cross-Site Request Forgery Prevention</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-deprecated">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Các header bảo mật lỗi thời</h4>
+<p class="lead">Website gửi header lỗi thời: X-XSS-Protection.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>X-XSS-Protection</dt><dd><code>1; mode=block</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Một số header từng được khuyến nghị nay đã bị trình duyệt bỏ qua, thậm chí có thể gây ra vấn đề. Việc giữ lại chúng tạo ra cảm giác được bảo vệ không đúng với thực tế.</p><h5>Hành động đề xuất</h5><p>Gỡ bỏ các header lỗi thời. Thay X-XSS-Protection bằng Content-Security-Policy và thay Feature-Policy bằng Permissions-Policy.</p></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" rel="noopener noreferrer">MDN: X-XSS-Protection</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-permissions-policy">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Permissions-Policy</h4>
+<p class="lead">Permissions-Policy không được thiết lập, trong khi trang tải script từ 2 host bên thứ ba.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Phản hồi từ https://www.example.co.jp/</dt><dd><code>không có header Permissions-Policy</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Permissions-Policy tắt các tính năng trình duyệt mà website không dùng (camera, micro, vị trí và các tính năng khác), để mã bên thứ ba chạy trên trang không thể yêu cầu sử dụng chúng.</p><h5>Hành động đề xuất</h5><p>Gửi một Permissions-Policy vô hiệu hóa các tính năng không dùng đến, ví dụ &quot;geolocation=(), camera=(), microphone=()&quot;.</p><p class="small muted eg">Ví dụ cho Apache</p><pre><code>Header always set Permissions-Policy &quot;geolocation=(), camera=(), microphone=()&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy" rel="noopener noreferrer">MDN: Permissions-Policy</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-x-content-type-options">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>X-Content-Type-Options</h4>
+<p class="lead">Website không gửi header X-Content-Type-Options.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Phản hồi từ https://www.example.co.jp/</dt><dd><code>không có header X-Content-Type-Options</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Nếu không có &quot;nosniff&quot;, trình duyệt có thể tự đoán kiểu của tệp dựa trên nội dung, và điều này có thể khiến một tệp được tải lên hoặc do người dùng cung cấp bị thực thi như một script.</p><h5>Hành động đề xuất</h5><p>Gửi &quot;X-Content-Type-Options: nosniff&quot; trong mọi phản hồi.</p><p class="small muted eg">Ví dụ cho Apache</p><pre><code>Header always set X-Content-Type-Options &quot;nosniff&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" rel="noopener noreferrer">MDN: X-Content-Type-Options</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<h3>Chống giả mạo email</h3><p class="cat-desc">Các bản ghi DNS ngăn người khác gửi email dưới danh nghĩa tên miền.</p><article class="finding finding--recommendation" id="email-dmarc">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Trung bình</strong></span><span><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</span></div>
+<h4>DMARC (xử lý email giả mạo)</h4>
+<p class="lead">DMARC đang ở chế độ giám sát (p=none): email giả mạo được báo cáo nhưng vẫn được chuyển tới người nhận.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>TXT _dmarc.example.co.jp</dt><dd><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>DMARC chỉ dẫn cho máy chủ nhận cách xử lý những email giả mạo tên miền trong địa chỉ From, đồng thời gửi báo cáo về tình hình này cho chủ sở hữu tên miền. Nếu không có chính sách DMARC ở mức thực thi, bất kỳ ai cũng có thể gửi email trông như thật dưới danh nghĩa tổ chức. Các nhà cung cấp dịch vụ email lớn yêu cầu những bên gửi email số lượng lớn phải có DMARC.</p><h5>Hành động đề xuất</h5><p>Rà soát các báo cáo DMARC cho đến khi mọi nguồn gửi email hợp lệ đều vượt qua kiểm tra SPF hoặc DKIM, sau đó nâng chính sách lên p=quarantine rồi tiếp đến p=reject.</p><p class="small muted eg">Ví dụ cho DNS</p><pre><code>_dmarc.example.co.jp.  IN TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.co.jp&quot;</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc9989" rel="noopener noreferrer">RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a> · <a href="https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000184.html" rel="noopener noreferrer">総務省・警察庁・経済産業省「フィッシング対策の強化について（DMARC導入の要請）」</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-dkim">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>DKIM (ký số email)</h4>
+<p class="lead">Khóa DKIM 1024 bit đang được công bố; khuyến nghị hiện nay là 2048 bit.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>google._domainkey.example.co.jp</dt><dd><code>RSA 1024 bit</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>DKIM thêm chữ ký số vào email gửi đi để máy chủ nhận có thể xác minh email thực sự đến từ tên miền và không bị sửa đổi. DMARC dựa vào cơ chế này.</p><h5>Hành động đề xuất</h5><p>Bật ký DKIM trong từng dịch vụ gửi email cho tên miền và công bố các khóa công khai do dịch vụ đó cung cấp. Sử dụng khóa RSA 2048 bit.</p></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc6376" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM) Signatures</a> · <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener noreferrer">RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-mta-sts">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>MTA-STS (chuyển phát email được mã hóa)</h4>
+<p class="lead">example.co.jp có nhận email nhưng không công bố chính sách MTA-STS.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>TXT _mta-sts.example.co.jp</dt><dd><code>không có bản ghi</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>MTA-STS yêu cầu các máy chủ email khác chỉ chuyển email tới tên miền qua kết nối mã hóa đã được xác minh, nhằm ngăn việc email gửi đến bị chặn bắt hoặc bị hạ cấp kết nối.</p><h5>Hành động đề xuất</h5><p>Công bố chính sách MTA-STS (bản ghi TXT tại _mta-sts và tệp chính sách tại https://mta-sts.&lt;tên miền&gt;/.well-known/mta-sts.txt). Bắt đầu ở chế độ testing kèm báo cáo TLS, sau đó chuyển sang enforce.</p><p class="small muted eg">Ví dụ cho DNS</p><pre><code>_mta-sts.example.co.jp.  IN TXT  &quot;v=STSv1; id=20260101000000&quot;
+
+# https://mta-sts.example.co.jp/.well-known/mta-sts.txt
+version: STSv1
+mode: testing
+mx: aspmx.l.google.com
+max_age: 86400</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc8461" rel="noopener noreferrer">RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)</a></p>
+</article>
+<h3>DNS và tên miền</h3><p class="cat-desc">Tình trạng đăng ký tên miền và cấu hình DNS của tên miền.</p><article class="finding finding--recommendation" id="dns-caa">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>CAA (tổ chức được phép cấp chứng chỉ)</h4>
+<p class="lead">example.co.jp không có bản ghi CAA, nên bất kỳ tổ chức cấp chứng chỉ (CA) nào cũng có thể cấp chứng chỉ cho tên miền này.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>CAA www.example.co.jp … example.co.jp</dt><dd><code>không có bản ghi CAA</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Bản ghi CAA chỉ định những tổ chức cấp chứng chỉ (CA) được phép cấp chứng chỉ cho tên miền. Bản ghi này làm giảm khả năng chứng chỉ bị cấp nhầm hoặc cấp gian lận ở nơi khác.</p><h5>Hành động đề xuất</h5><p>Công bố các bản ghi CAA chỉ định những tổ chức cấp chứng chỉ (CA) đang được sử dụng. Trước khi thêm bản ghi, quý khách cần kiểm tra xem dịch vụ hosting, CDN và các dịch vụ khác của mình đang dựa vào những CA nào.</p><p class="small muted eg">Ví dụ cho DNS</p><pre><code>example.co.jp.  IN CAA  0 issue &quot;letsencrypt.org&quot;
+example.co.jp.  IN CAA  0 iodef &quot;mailto:security@example.co.jp&quot;
+; letsencrypt.org matches the issuer of the current certificate (Let&#39;s Encrypt). Add every other CA your services use.</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc8659" rel="noopener noreferrer">RFC 8659: DNS Certification Authority Authorization (CAA) Resource Record</a> · <a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" rel="noopener noreferrer">CA/Browser Forum: Baseline Requirements for TLS Server Certificates</a></p>
+</article>
+<article class="finding finding--recommendation" id="dns-dnssec">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>DNSSEC</h4>
+<p class="lead">example.co.jp không được ký bằng DNSSEC.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>DS example.co.jp</dt><dd><code>nodata</code></dd></div><div><dt>DNSKEY example.co.jp</dt><dd><code>nodata</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>DNSSEC ký số các câu trả lời DNS để chúng không thể bị giả mạo trên đường tới người truy cập. Một cấu hình DNSSEC bị lỗi còn tệ hơn là không có DNSSEC: các resolver có xác thực DNSSEC sẽ hoàn toàn từ chối phân giải tên miền.</p><h5>Hành động đề xuất</h5><p>Bật DNSSEC tại nhà cung cấp DNS và đăng ký bản ghi DS tại nhà đăng ký tên miền. Nếu DNSSEC đang bị lỗi, trước hết hãy sửa hoặc xóa bản ghi DS tại nhà đăng ký.</p></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://www.rfc-editor.org/rfc/rfc9364" rel="noopener noreferrer">RFC 9364: DNS Security Extensions (DNSSEC)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9905" rel="noopener noreferrer">RFC 9905: Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms</a> · <a href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en" rel="noopener noreferrer">ICANN: DNSSEC – What Is It and Why Is It Important?</a> · <a href="https://jprs.jp/dnssec/" rel="noopener noreferrer">JPRS: DNSSEC 関連情報</a></p>
+</article>
+<h3>Phần mềm và nội dung website</h3><p class="cat-desc">Những gì website tiết lộ về phần mềm đang sử dụng, và mã bên thứ ba mà website tải về.</p><article class="finding finding--risk" id="web-outdated-components">
+<div class="tags"><span class="pill pill--risk">Rủi ro tiềm ẩn</span><span>Mức độ nghiêm trọng: <strong>Trung bình</strong></span><span><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</span></div>
+<h4>Thành phần lỗi thời</h4>
+<p class="lead">Số phiên bản do website công bố cho thấy có thành phần lỗi thời: PHP 7.4.33, Bootstrap 3.3.7. Nhà cung cấp đôi khi backport bản vá mà không đổi số phiên bản, vì vậy quý khách vui lòng xác nhận lại.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>PHP 7.4.33 (x-powered-by header)</dt><dd><code>PHP 7.4 không còn nhận được bản vá bảo mật</code></dd></div><div><dt>Bootstrap 3.3.7 (asset URL)</dt><dd><code>Bootstrap 3 and earlier đã hết vòng đời hỗ trợ</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Phần mềm không còn nhận được bản vá bảo mật, hoặc có lỗ hổng đã được công bố, là con đường phổ biến nhất khiến website bị xâm nhập.</p><h5>Hành động đề xuất</h5><p>Cập nhật các thành phần được liệt kê lên phiên bản còn được hỗ trợ. Nếu nhà cung cấp nền tảng của quý khách bảo trì phần mềm bằng các bản vá được backport, hãy xác nhận điều đó với nhà cung cấp và cân nhắc ẩn số phiên bản.</p></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" rel="noopener noreferrer">OWASP Top 10 (2021) A06: Vulnerable and Outdated Components</a> · <a href="https://endoflife.date/" rel="noopener noreferrer">endoflife.date</a> · <a href="https://www.php.net/supported-versions.php" rel="noopener noreferrer">PHP: Supported Versions</a> · <a href="https://github.com/twbs/release" rel="noopener noreferrer">Bootstrap release and support status</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-sri">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Subresource Integrity (SRI)</h4>
+<p class="lead">2 trên tổng số 2 tài nguyên tải từ CDN công cộng không có thuộc tính integrity.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>Không có thuộc tính integrity</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js</code></dd></div><div><dt>Không có thuộc tính integrity</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Thuộc tính integrity cho phép trình duyệt xác minh rằng tệp tải từ CDN công cộng đúng là tệp mà website dự định dùng, nhờ đó một bản sao đã bị can thiệp sẽ không được thực thi.</p><h5>Hành động đề xuất</h5><p>Thêm thuộc tính integrity và crossorigin cho các thẻ &lt;script&gt; và &lt;link&gt; tải tệp có phiên bản cố định từ CDN công cộng, hoặc tự lưu trữ các tệp đó.</p></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" rel="noopener noreferrer">MDN: Subresource Integrity</a> · <a href="https://www.w3.org/TR/SRI/" rel="noopener noreferrer">W3C: Subresource Integrity</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-version-disclosure">
+<div class="tags"><span class="pill pill--recommendation">Khuyến nghị</span><span>Mức độ nghiêm trọng: <strong>Thấp</strong></span><span><span class="prio prio--P3">P3</span> Khi thuận tiện</span></div>
+<h4>Tiết lộ phiên bản phần mềm</h4>
+<p class="lead">Website tiết lộ phiên bản phần mềm: PHP 7.4.33, WordPress 6.4.3.</p>
+<div class="cols">
+<div><h5>Nội dung ghi nhận</h5><dl class="evidence"><div><dt>x-powered-by header</dt><dd><code>PHP/7.4.33</code></dd></div><div><dt>meta generator</dt><dd><code>WordPress 6.4.3</code></dd></div></dl>
+       <p class="when">Thời điểm ghi nhận: 08/12/2026 01:30 UTC</p></div>
+<div><h5>Vì sao điều này quan trọng</h5><p>Số phiên bản chính xác cho phép kẻ tấn công tự động đối chiếu website với các danh sách lỗ hổng đã biết. Việc ẩn số phiên bản không khắc phục được gì, nhưng khiến kẻ tấn công mất đi một cách sàng lọc mục tiêu dễ dàng.</p><h5>Hành động đề xuất</h5><p>Cấu hình máy chủ và ứng dụng để không công bố số phiên bản trong header và mã HTML của trang.</p><p class="small muted eg">Ví dụ cho WordPress</p><pre><code>// functions.php: remove the generator meta tag
+remove_action(&#39;wp_head&#39;, &#39;wp_generator&#39;);</code></pre><p class="small muted eg">Ví dụ cho PHP</p><pre><code>; php.ini
+expose_php = Off</code></pre><p class="small muted eg">Ví dụ cho Apache</p><pre><code>ServerTokens Prod
+ServerSignature Off</code></pre></div>
+</div>
+<p class="refs">Tài liệu tham khảo: <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server" rel="noopener noreferrer">OWASP WSTG: Fingerprint Web Server</a></p>
+</article></section>
+<section id="informational"><h2>Thông tin tham khảo</h2><div class="wide"><table><thead><tr><th style="width:34%">Hạng mục kiểm tra</th><th>Kết quả</th></tr></thead><tbody><tr><td class="item-title">Referrer-Policy</td><td>Referrer-Policy không được thiết lập. Khi đó, các trình duyệt hiện nay áp dụng một giá trị mặc định an toàn (strict-origin-when-cross-origin); thiết lập tường minh sẽ giúp hành vi nhất quán.</td></tr><tr><td class="item-title">Các header cô lập cross-origin</td><td>Cross-Origin-Opener-Policy không được thiết lập. Đây là biện pháp tăng cường bảo mật không bắt buộc.</td></tr><tr><td class="item-title">Tệp liên hệ security.txt</td><td>Không có tệp security.txt nào được công bố. Việc này không bắt buộc nhưng được khuyến nghị.</td></tr><tr><td class="item-title">Máy chủ email (MX)</td><td>example.co.jp nhận email qua Google Workspace.</td></tr><tr><td class="item-title">Báo cáo TLS cho email (TLS-RPT)</td><td>Không có địa chỉ nhận báo cáo TLS nào được công bố. Địa chỉ này sẽ hữu ích khi MTA-STS được triển khai.</td></tr><tr><td class="item-title">Công nghệ nhận diện được</td><td>Các dấu hiệu quan sát được công khai cho thấy: Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3.</td></tr><tr><td class="item-title">Script bên thứ ba</td><td>Trang tải script từ 2 host bên thứ ba.</td></tr></tbody></table></div></section>
+<section id="passed"><h2>Các hạng mục đạt</h2><div class="wide"><table><thead><tr><th style="width:34%">Hạng mục kiểm tra</th><th>Kết quả</th></tr></thead><tbody><tr><td class="item-title">Khả năng truy cập qua HTTPS</td><td>Website chấp nhận kết nối HTTPS (TLSv1.3).</td></tr><tr><td class="item-title">Độ tin cậy của chứng chỉ</td><td>Chuỗi chứng chỉ dẫn tới một chứng chỉ gốc được tin cậy công khai (do Let&#39;s Encrypt cấp).</td></tr><tr><td class="item-title">Thời hạn hiệu lực của chứng chỉ</td><td>Chứng chỉ có hiệu lực đến ngày 16/02/2027 (còn 69 ngày).</td></tr><tr><td class="item-title">Đối chiếu hostname với chứng chỉ</td><td>Chứng chỉ bao gồm hostname được yêu cầu.</td></tr><tr><td class="item-title">Độ mạnh khóa của chứng chỉ</td><td>Chứng chỉ sử dụng khóa EC 256 bit.</td></tr><tr><td class="item-title">Các phiên bản TLS hiện hành (1.2 / 1.3)</td><td>Máy chủ hỗ trợ TLS 1.3.</td></tr><tr><td class="item-title">Chuyển hướng từ HTTP sang HTTPS</td><td>Các yêu cầu HTTP không mã hóa được chuyển hướng sang HTTPS.</td></tr><tr><td class="item-title">Nội dung hỗn hợp (mixed content)</td><td>Trang không tải tài nguyên nào qua HTTP không mã hóa.</td></tr><tr><td class="item-title">Chống clickjacking</td><td>Việc các website khác nhúng trang vào frame đã được hạn chế (X-Frame-Options).</td></tr><tr><td class="item-title">Chia sẻ tài nguyên giữa các origin (CORS)</td><td>Website không cấp cho các origin khác quyền truy cập vào phản hồi của mình.</td></tr><tr><td class="item-title">Thuộc tính HttpOnly của cookie</td><td>Cookie phiên có thuộc tính HttpOnly: PHPSESSID.</td></tr><tr><td class="item-title">SPF (máy chủ được phép gửi email)</td><td>Bản ghi SPF đã được công bố và đánh dấu các nguồn gửi khác là đáng ngờ (~all).</td></tr><tr><td class="item-title">Tính dự phòng và nhất quán của nameserver</td><td>Cả 2 nameserver đều trả lời nhất quán.</td></tr><tr><td class="item-title">Thời hạn đăng ký tên miền</td><td>Đăng ký của example.co.jp có hiệu lực đến ngày 31/03/2028 (còn 478 ngày).</td></tr><tr><td class="item-title">Khóa chuyển tên miền tại nhà đăng ký</td><td>example.co.jp đang được bật khóa chuyển tên miền.</td></tr><tr><td class="item-title">Thông tin xác thực trong mã nguồn trang</td><td>Không tìm thấy mẫu thông tin xác thực đã biết nào trong trang đã tải về.</td></tr><tr><td class="item-title">Thông báo lỗi và thông tin debug</td><td>Không tìm thấy thông báo lỗi hay thông tin debug nào trong trang đã tải về.</td></tr></tbody></table></div></section>
+<section id="not-applicable"><h2>Các hạng mục không áp dụng</h2><div class="wide"><table><thead><tr><th style="width:34%">Hạng mục kiểm tra</th><th>Kết quả</th></tr></thead><tbody><tr><td class="item-title">Bí danh DNS treo (CNAME)</td><td>Host này không phải là bí danh DNS.</td></tr></tbody></table></div></section>
+<section id="scope">
+<h2>Phạm vi và giới hạn</h2>
+<p>Báo cáo này mô tả các cấu hình liên quan đến bảo mật của website, theo những gì có thể quan sát được từ Internet công cộng. Báo cáo được lập bằng cách đọc các bản ghi DNS, hoàn tất các phiên bắt tay TLS và gửi một số ít yêu cầu web thông thường. Quá trình kiểm tra không thử đăng nhập, không khai thác lỗ hổng và không thay đổi bất kỳ nội dung nào trên website.</p>
+<ul class="limits"><li>Đây không phải là kiểm thử xâm nhập hay đánh giá lỗ hổng bảo mật. Các lỗi của ứng dụng như SQL injection, lỗi kiểm soát truy cập hoặc lỗi logic nghiệp vụ nằm ngoài phạm vi của báo cáo.</li><li>Chỉ trang tại địa chỉ nêu trên (sau khi chuyển hướng) được kiểm tra, không phải toàn bộ website.</li><li>Kết quả phản ánh thời điểm kiểm tra và vị trí mạng nơi thực hiện kiểm tra; mạng phân phối nội dung (CDN) và tường lửa có thể phản hồi khác đi khi được truy cập từ nơi khác.</li><li>Phiên bản phần mềm được đọc từ thông tin do website tự công bố. Nhà cung cấp đôi khi vá lỗi bảo mật mà không đổi số phiên bản, vì vậy các phát hiện dựa trên phiên bản được xếp vào loại rủi ro tiềm ẩn cần xác nhận lại.</li><li>Kết quả không có phát hiện nào không có nghĩa là website an toàn, mà có nghĩa là không tìm thấy vấn đề nào trong các hạng mục đã kiểm tra.</li></ul>
+
+<h3>Phân loại kết quả</h3>
+<dl class="legend"><dt><span class="pill pill--issue">Vấn đề đã xác nhận</span></dt><dd>Lỗi cấu hình được xác nhận qua bằng chứng trực tiếp.</dd><dt><span class="pill pill--risk">Rủi ro tiềm ẩn</span></dt><dd>Bằng chứng cho thấy có thể có vấn đề, nhưng không thể xác nhận từ bên ngoài.</dd><dt><span class="pill pill--recommendation">Khuyến nghị</span></dt><dd>Biện pháp tăng cường bảo mật đáng áp dụng; việc thiếu biện pháp này tự nó không phải là lỗ hổng bảo mật.</dd><dt><span class="pill pill--unverified">Không thể xác minh</span></dt><dd>Hạng mục kiểm tra không đưa ra được kết luận (ví dụ: không có dữ liệu).</dd><dt><span class="pill pill--info">Thông tin</span></dt><dd>Ghi nhận mang tính trung lập, được nêu để cung cấp bối cảnh.</dd><dt><span class="pill pill--pass">Đạt</span></dt><dd>Đã kiểm tra và đạt yêu cầu.</dd><dt><span class="pill pill--not_applicable">Không áp dụng</span></dt><dd>Hạng mục kiểm tra không áp dụng cho website này.</dd></dl>
+<h3>Mức ưu tiên</h3>
+<dl class="legend"><dt><span class="prio prio--P1">P1</span> Xử lý ngay</dt><dd>Người truy cập hoặc doanh nghiệp hiện đang chịu rủi ro. Cần khắc phục càng sớm càng tốt.</dd><dt><span class="prio prio--P2">P2</span> Lên kế hoạch sớm</dt><dd>Lên lịch xử lý trong vài tuần tới.</dd><dt><span class="prio prio--P3">P3</span> Khi thuận tiện</dt><dd>Cải thiện trong đợt bảo trì tiếp theo.</dd></dl>
+</section>
+<footer><p>Báo cáo này mang tính chất tham khảo. Báo cáo chỉ dựa trên các cấu hình có thể quan sát công khai và không bảo đảm an toàn bảo mật cho website.</p><p>Các giá trị bằng chứng được trích từ website được kiểm tra và các cơ sở dữ liệu đăng ký công khai.</p><p>Tạo bằng web-security-audit 0.1.0</p></footer>
+</div>
+</body>
+</html>

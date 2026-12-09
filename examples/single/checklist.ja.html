@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="generator" content="web-security-audit">
+<title>Webサイト セキュリティ設定 対応チェックリスト：www.example.co.jp</title>
+<style>
+:root{--ink:#17212f;--muted:#5a6575;--line:#dde3ea;--soft:#f4f6f9;--paper:#fff;--accent:#1d4f7c;
+--issue:#b42318;--issue-bg:#fef3f2;--risk:#b54708;--risk-bg:#fff4e8;--rec:#1a5fb4;--rec-bg:#eef5ff;
+--pass:#0b6b43;--pass-bg:#eaf7f0;--unv:#4b5565;--unv-bg:#f1f3f6;--info:#3f4a8a;--info-bg:#f0f2fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;line-height:1.8}
+html:lang(ko) body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;word-break:keep-all}
+html:lang(zh) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.75}
+.page{max-width:980px;margin:0 auto;background:var(--paper);padding:0 56px 48px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.cover{border-top:6px solid var(--accent);padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-height:36px;margin-bottom:28px;font-weight:650;font-size:16px;color:var(--ink)}
+.brand img{max-height:44px;max-width:200px}
+.doc-type{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+html:lang(ja) .doc-type,html:lang(ko) .doc-type,html:lang(zh) .doc-type{letter-spacing:.06em}
+h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.site-label{margin:6px 0 0;color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:26px 0 0;padding:0}
+.meta div{min-width:0}
+.meta dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.meta dd{margin:2px 0 0;overflow-wrap:anywhere}
+section{padding-top:34px}
+h2{margin:0 0 16px;font-size:20px;line-height:1.3;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{margin:30px 0 4px;font-size:16.5px}
+h4{margin:0;font-size:15.5px;line-height:1.4}
+h5{margin:14px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+code{overflow-wrap:anywhere}
+pre{margin:8px 0 0;padding:12px 14px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.verdict{border-left:5px solid var(--unv);background:var(--unv-bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.verdict-title{margin:0 0 2px;font-size:19px;font-weight:700}
+.verdict p:last-child{margin:0}
+.verdict--action_required{border-color:var(--issue);background:var(--issue-bg)}.verdict--action_required .verdict-title{color:var(--issue)}
+.verdict--attention_recommended{border-color:var(--risk);background:var(--risk-bg)}.verdict--attention_recommended .verdict-title{color:var(--risk)}
+.verdict--minor_improvements{border-color:var(--rec);background:var(--rec-bg)}.verdict--minor_improvements .verdict-title{color:var(--rec)}
+.verdict--no_issues_found{border-color:var(--pass);background:var(--pass-bg)}.verdict--no_issues_found .verdict-title{color:var(--pass)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:18px 0 6px;padding:0}
+.tile{border:1px solid var(--line);border-top:4px solid var(--unv);border-radius:8px;padding:12px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile--issue{border-top-color:var(--issue)}.tile--issue b{color:var(--issue)}
+.tile--risk{border-top-color:var(--risk)}.tile--risk b{color:var(--risk)}
+.tile--recommendation{border-top-color:var(--rec)}.tile--recommendation b{color:var(--rec)}
+.tile--pass{border-top-color:var(--pass)}.tile--pass b{color:var(--pass)}
+.tile.is-zero b{color:var(--muted)}
+.notice{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:13.5px}
+.notes{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:8px}
+.notes h3{margin:0 0 8px}.notes ul{margin:0 0 10px;padding-left:20px}
+.wide{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap,td.key{white-space:nowrap}
+.item-title{font-weight:650}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.7;white-space:nowrap;border:1px solid transparent}
+.pill--issue{color:var(--issue);background:var(--issue-bg);border-color:#f5c6c0}
+.pill--risk{color:var(--risk);background:var(--risk-bg);border-color:#f6d3a8}
+.pill--recommendation{color:var(--rec);background:var(--rec-bg);border-color:#c3dafb}
+.pill--pass{color:var(--pass);background:var(--pass-bg);border-color:#b9e3cd}
+.pill--unverified,.pill--not_applicable{color:var(--unv);background:var(--unv-bg);border-color:#d5dae2}
+.pill--info{color:var(--info);background:var(--info-bg);border-color:#cfd5f2}
+.prio{display:inline-block;min-width:30px;text-align:center;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;background:var(--unv)}
+.prio--P1{background:var(--issue)}.prio--P2{background:var(--risk)}.prio--P3{background:#5d6b7e}
+.cat-desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.finding{border:1px solid var(--line);border-left:5px solid var(--unv);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.finding--issue{border-left-color:var(--issue)}.finding--risk{border-left-color:var(--risk)}.finding--recommendation{border-left-color:var(--rec)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.lead{margin:6px 0 4px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.cols>div{min-width:0}
+.evidence{margin:0;display:grid;grid-template-columns:1fr;gap:6px}
+.evidence dt{font-size:12.5px;color:var(--muted)}
+.evidence dd{margin:0}
+.evidence code{display:block;background:#f6f8fa;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.when{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.eg{margin:10px 0 0}
+.refs{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.delta{list-style:none;margin:0 0 14px;padding:0}
+.delta li{padding:8px 0;border-bottom:1px solid var(--line)}
+.delta-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:650}
+.mark{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;color:#fff;font-size:13px;font-weight:700;background:var(--unv)}
+.mark--resolved{background:var(--pass)}.mark--new{background:var(--issue)}.mark--changed{background:var(--risk)}
+.pill--new{color:var(--issue);background:#fff;border-color:var(--issue)}
+.finding.keep{break-inside:avoid;padding:12px 18px;margin-bottom:10px}.finding.keep .cols p{margin-bottom:0}.finding.keep h5{margin-top:8px}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px;background:#fff}
+.tags code{margin-left:auto;color:var(--muted)}
+.signoff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0;break-inside:avoid}
+.signoff dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.signoff dd{margin:0;height:24px;border-bottom:1px solid var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:14px 0 4px;padding:0}
+.tally b{margin-left:4px;font-variant-numeric:tabular-nums}
+h2 .prio{vertical-align:3px;margin-right:4px}
+h2 .count{color:var(--muted);font-weight:400}
+.brieflist{list-style:none;margin:0;padding:0}
+.brieflist li{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:4px 20px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.t-executive td{padding-top:7px;padding-bottom:7px}
+.t-executive .delta li{padding:5px 0}
+.pointer{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13.5px}
+.legend dd{margin:0}
+.limits{margin:0;padding-left:20px}
+.limits li{margin-bottom:6px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px}
+@media screen and (max-width:760px){.brieflist li{grid-template-columns:1fr}.signoff{grid-template-columns:1fr}.page{padding:0 20px 32px}.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}h1{font-size:26px}
+ .wide{-webkit-overflow-scrolling:touch}.wide.scroll table{min-width:660px}}
+@page{size:A4;margin:14mm 13mm}
+@media print{body{background:#fff;font-size:9.5pt;line-height:1.5}html:lang(ja) body,html:lang(ko) body,html:lang(zh) body{line-height:1.65}.page{max-width:none;padding:0;box-shadow:none}
+ h1{font-size:24pt}h2{font-size:14pt;margin-bottom:10px}.finding{padding:10px 14px;margin-bottom:9px}.lead{font-size:10pt}pre,code{font-size:8pt}.cover{padding:22px 0 18px}.brand{margin-bottom:18px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wide{overflow:visible}table{font-size:9.5pt}h2,h3,h4,h5{break-after:avoid}tr,.verdict,.tile{break-inside:avoid}section{padding-top:16px}a{color:inherit;text-decoration:none}
+ .finding{break-inside:auto}.finding .tags,.finding h4,.finding .lead,.finding h5,.eg{break-after:avoid}pre,.evidence div,.refs,.when{break-inside:avoid}}
+:root{--accent:#1d4f7c}</style>
+</head>
+<body class="t-checklist">
+<div class="page">
+<header class="cover">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhbXBsZSBsb2dvIj4KICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbD0iIzFkNGY3YyIvPgogIDxwYXRoIGQ9Ik0xMiAyMy41bDcgNyAxMy0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt=""><span>サンプルWeb制作株式会社</span></div>
+<p class="doc-type">Webサイト セキュリティ設定 対応チェックリスト</p>
+<h1>www.example.co.jp</h1>
+<p class="site-label">コーポレートサイト</p>
+<dl class="meta"><div><dt>対象サイト</dt><dd><code>https://www.example.co.jp/</code></dd></div><div><dt>診断日時</dt><dd>2026年12月8日 01:30 UTC</dd></div><div><dt>提出先</dt><dd>サンプル商事株式会社 御中</dd></div><div><dt>作成</dt><dd>サンプルWeb制作株式会社</dd></div><div><dt>検出された技術</dt><dd>Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3</dd></div></dl>
+</header>
+<section id="overview"><p>優先度の高い項目から順に対応してください。各項目には、確認された内容と変更すべき点を記載しています。対応後は、再度診断を実行して結果をご確認ください。</p><ul class="tally"><li><span class="prio prio--P1">P1</span> 至急対応 <b>0</b></li><li><span class="prio prio--P2">P2</span> 計画的に対応 <b>5</b></li><li><span class="prio prio--P3">P3</span> 機会を見て対応 <b>11</b></li></ul></section>
+<section id="p2"><h2><span class="prio prio--P2">P2</span> 計画的に対応 <span class="count">(5)</span></h2><p class="cat-desc">数週間以内を目安に、対応を計画してください。</p><article class="finding finding--issue task" id="cookies-secure">
+<div class="tags"><span class="pill pill--issue">確認済みの問題</span><span>重要度：<strong>中</strong></span><code>cookies.secure</code></div>
+<h4><span class="box"></span>CookieのSecure属性</h4>
+<p class="lead">セッション用とみられるCookieに Secure 属性がありません：PHPSESSID</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>セッション用・ログイン用のCookieを優先して、すべてのCookieに Secure 属性を付与してください。</p><p class="small muted eg">設定例（PHP）</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">設定例（Apache）</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>Secure なし; HttpOnly; SameSite なし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" rel="noopener noreferrer">MDN: Set-Cookie</a> · <a href="https://www.ipa.go.jp/security/vuln/websecurity/about.html" rel="noopener noreferrer">IPA「安全なウェブサイトの作り方」</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Session Management</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--risk task" id="web-outdated-components">
+<div class="tags"><span class="pill pill--risk">潜在的リスク</span><span>重要度：<strong>中</strong></span><code>web.outdated-components</code></div>
+<h4><span class="box"></span>古いコンポーネント</h4>
+<p class="lead">サイトが公開しているバージョン番号から、古いコンポーネントの利用がうかがえます：PHP 7.4.33, Bootstrap 3.3.7。ベンダーがバージョン番号を変えずに修正を適用している場合もあるため、確認をお願いします。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>該当するコンポーネントを、サポートされているバージョンへ更新してください。プラットフォームのベンダーが修正をバックポートして保守している場合は、その旨をベンダーに確認し、バージョン番号を非表示にすることも検討してください。</p></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>PHP 7.4.33 (x-powered-by header)</dt><dd><code>PHP 7.4 はセキュリティ修正の提供が終了しています</code></dd></div><div><dt>Bootstrap 3.3.7 (asset URL)</dt><dd><code>Bootstrap 3 and earlier はサポートが終了しています</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" rel="noopener noreferrer">OWASP Top 10 (2021) A06: Vulnerable and Outdated Components</a> · <a href="https://endoflife.date/" rel="noopener noreferrer">endoflife.date</a> · <a href="https://www.php.net/supported-versions.php" rel="noopener noreferrer">PHP: Supported Versions</a> · <a href="https://github.com/twbs/release" rel="noopener noreferrer">Bootstrap release and support status</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="email-dmarc">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>中</strong></span><code>email.dmarc</code></div>
+<h4><span class="box"></span>DMARC（なりすましメールの取り扱い）</h4>
+<p class="lead">DMARCが監視モード（p=none）です。偽装メールはレポートされますが、そのまま配信されます。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>DMARCレポートを確認し、正規のメール送信元がすべてSPFまたはDKIMの認証に合格していることを確かめたうえで、ポリシーを p=quarantine、続いて p=reject に引き上げてください。</p><p class="small muted eg">設定例（DNS）</p><pre><code>_dmarc.example.co.jp.  IN TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.co.jp&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>TXT _dmarc.example.co.jp</dt><dd><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc9989" rel="noopener noreferrer">RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a> · <a href="https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000184.html" rel="noopener noreferrer">総務省・警察庁・経済産業省「フィッシング対策の強化について（DMARC導入の要請）」</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="headers-csp">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>中</strong></span><code>headers.csp</code></div>
+<h4><span class="box"></span>Content Security Policy（CSP）</h4>
+<p class="lead">Content-Security-Policy が送信されていません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>サイトに必要なスクリプトの読み込み元だけを許可する Content-Security-Policy を定義してください。まず Report-Only モードで導入し、レポートを確認したうえで強制適用に切り替えます。&#39;unsafe-inline&#39; ではなく、nonce またはハッシュの利用を推奨します。</p><p class="small muted eg">設定例（Apache）</p><pre><code>Header always set Content-Security-Policy-Report-Only &quot;default-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;self&#39;&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>https://www.example.co.jp/ の応答</dt><dd><code>Content-Security-Policy ヘッダーなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" rel="noopener noreferrer">MDN: Content Security Policy (CSP)</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Content Security Policy</a> · <a href="https://www.w3.org/TR/CSP3/" rel="noopener noreferrer">W3C: Content Security Policy Level 3</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="https-hsts">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>中</strong></span><code>https.hsts</code></div>
+<h4><span class="box"></span>HTTP Strict Transport Security（HSTS）</h4>
+<p class="lead">Strict-Transport-Security ヘッダーが送信されていません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>すべてのHTTPSレスポンスで Strict-Transport-Security ヘッダーを送信してください。最初は短い max-age で開始し、すべてがHTTPSで問題なく動作することを確認してから、6か月以上（一般的には1年）に延ばします。includeSubDomains は、すべてのサブドメインがHTTPSに対応している場合にのみ追加してください。</p><p class="small muted eg">設定例（Apache）</p><pre><code>Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>https://www.example.co.jp/ の応答</dt><dd><code>Strict-Transport-Security ヘッダーなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc6797" rel="noopener noreferrer">RFC 6797: HTTP Strict Transport Security (HSTS)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" rel="noopener noreferrer">MDN: Strict-Transport-Security</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://hstspreload.org/" rel="noopener noreferrer">HSTS Preload List submission requirements</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article></section>
+<section id="p3"><h2><span class="prio prio--P3">P3</span> 機会を見て対応 <span class="count">(11)</span></h2><p class="cat-desc">次回のメンテナンス時などに改善してください。</p><article class="finding finding--issue task" id="tls-legacy-versions">
+<div class="tags"><span class="pill pill--issue">確認済みの問題</span><span>重要度：<strong>低</strong></span><code>tls.legacy-versions</code></div>
+<h4><span class="box"></span>旧式のTLSバージョン（1.0／1.1）</h4>
+<p class="lead">サーバーが TLS 1.0, TLS 1.1 を現在も受け付けています。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>Webサーバー、ロードバランサー、またはCDNで、最低プロトコルバージョンを TLS 1.2 に設定してください。</p><p class="small muted eg">設定例（Apache）</p><pre><code>SSLProtocol -all +TLSv1.2 +TLSv1.3</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>TLS 1.0</dt><dd><code>対応</code></dd></div><div><dt>TLS 1.1</dt><dd><code>対応</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc8996" rel="noopener noreferrer">RFC 8996: Deprecating TLS 1.0 and TLS 1.1</a> · <a href="https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html" rel="noopener noreferrer">IPA / CRYPTREC「TLS暗号設定ガイドライン」</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" rel="noopener noreferrer">MDN: Transport Layer Security</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="cookies-samesite">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>cookies.samesite</code></div>
+<h4><span class="box"></span>CookieのSameSite属性</h4>
+<p class="lead">セッション用とみられるCookieに SameSite の指定がありません：PHPSESSID</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>セッションCookieに SameSite=Lax（または Strict）を設定してください。SameSite=None; Secure は、クロスサイトで動作する必要があるCookieに限って使用します。</p><p class="small muted eg">設定例（PHP）</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">設定例（Apache）</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>Secure なし; HttpOnly; SameSite なし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value" rel="noopener noreferrer">MDN: Set-Cookie SameSite attribute</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Cross-Site Request Forgery Prevention</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="dns-caa">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>dns.caa</code></div>
+<h4><span class="box"></span>CAA（証明書の発行を許可する認証局）</h4>
+<p class="lead">example.co.jp にはCAAレコードがないため、どの認証局でも証明書を発行できます。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>利用している認証局を指定したCAAレコードを公開してください。追加する前に、ホスティング、CDN、その他のサービスがどの認証局を使用しているかを確認してください。</p><p class="small muted eg">設定例（DNS）</p><pre><code>example.co.jp.  IN CAA  0 issue &quot;letsencrypt.org&quot;
+example.co.jp.  IN CAA  0 iodef &quot;mailto:security@example.co.jp&quot;
+; letsencrypt.org matches the issuer of the current certificate (Let&#39;s Encrypt). Add every other CA your services use.</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>CAA www.example.co.jp … example.co.jp</dt><dd><code>CAAレコードなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc8659" rel="noopener noreferrer">RFC 8659: DNS Certification Authority Authorization (CAA) Resource Record</a> · <a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" rel="noopener noreferrer">CA/Browser Forum: Baseline Requirements for TLS Server Certificates</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="dns-dnssec">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>dns.dnssec</code></div>
+<h4><span class="box"></span>DNSSEC</h4>
+<p class="lead">example.co.jp はDNSSECで署名されていません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>DNS事業者でDNSSECを有効にし、ドメインのレジストラーでDSレコードを登録してください。DNSSEC が壊れている場合は、まずレジストラー側のDSレコードを修正または削除します。</p></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>DS example.co.jp</dt><dd><code>nodata</code></dd></div><div><dt>DNSKEY example.co.jp</dt><dd><code>nodata</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc9364" rel="noopener noreferrer">RFC 9364: DNS Security Extensions (DNSSEC)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9905" rel="noopener noreferrer">RFC 9905: Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms</a> · <a href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en" rel="noopener noreferrer">ICANN: DNSSEC – What Is It and Why Is It Important?</a> · <a href="https://jprs.jp/dnssec/" rel="noopener noreferrer">JPRS: DNSSEC 関連情報</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="email-dkim">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>email.dkim</code></div>
+<h4><span class="box"></span>DKIM（メールへの電子署名）</h4>
+<p class="lead">1024 ビットのDKIM鍵が公開されています。現在は2048ビットが推奨されています。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>そのドメインでメールを送信する各サービスでDKIM署名を有効にし、サービスから提供される公開鍵をDNSに登録してください。鍵長は2048ビットのRSA鍵を使用します。</p></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>google._domainkey.example.co.jp</dt><dd><code>RSA 1024 ビット</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc6376" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM) Signatures</a> · <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener noreferrer">RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="email-mta-sts">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>email.mta-sts</code></div>
+<h4><span class="box"></span>MTA-STS（メール配送の暗号化）</h4>
+<p class="lead">example.co.jp はメールを受信していますが、MTA-STSポリシーが公開されていません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>MTA-STSポリシーを公開してください（_mta-sts のTXTレコードと、https://mta-sts.&lt;ドメイン&gt;/.well-known/mta-sts.txt のポリシーファイル）。TLSレポートとあわせて testing モードで開始し、その後 enforce に切り替えます。</p><p class="small muted eg">設定例（DNS）</p><pre><code>_mta-sts.example.co.jp.  IN TXT  &quot;v=STSv1; id=20260101000000&quot;
+
+# https://mta-sts.example.co.jp/.well-known/mta-sts.txt
+version: STSv1
+mode: testing
+mx: aspmx.l.google.com
+max_age: 86400</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>TXT _mta-sts.example.co.jp</dt><dd><code>レコードなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://www.rfc-editor.org/rfc/rfc8461" rel="noopener noreferrer">RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="headers-deprecated">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>headers.deprecated</code></div>
+<h4><span class="box"></span>廃止されたセキュリティヘッダー</h4>
+<p class="lead">廃止されたヘッダーが送信されています：X-XSS-Protection</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>廃止されたヘッダーを削除してください。X-XSS-Protection は Content-Security-Policy に、Feature-Policy は Permissions-Policy に置き換えます。</p></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>X-XSS-Protection</dt><dd><code>1; mode=block</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" rel="noopener noreferrer">MDN: X-XSS-Protection</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="headers-permissions-policy">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>headers.permissions-policy</code></div>
+<h4><span class="box"></span>Permissions-Policy</h4>
+<p class="lead">Permissions-Policy が設定されておらず、ページは 2 件の外部ホストからスクリプトを読み込んでいます。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>使用しない機能を無効化する Permissions-Policy を送信してください（例：「geolocation=(), camera=(), microphone=()」）。</p><p class="small muted eg">設定例（Apache）</p><pre><code>Header always set Permissions-Policy &quot;geolocation=(), camera=(), microphone=()&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>https://www.example.co.jp/ の応答</dt><dd><code>Permissions-Policy ヘッダーなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy" rel="noopener noreferrer">MDN: Permissions-Policy</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="headers-x-content-type-options">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>headers.x-content-type-options</code></div>
+<h4><span class="box"></span>X-Content-Type-Options</h4>
+<p class="lead">X-Content-Type-Options ヘッダーが送信されていません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>すべてのレスポンスで「X-Content-Type-Options: nosniff」を送信してください。</p><p class="small muted eg">設定例（Apache）</p><pre><code>Header always set X-Content-Type-Options &quot;nosniff&quot;</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>https://www.example.co.jp/ の応答</dt><dd><code>X-Content-Type-Options ヘッダーなし</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" rel="noopener noreferrer">MDN: X-Content-Type-Options</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="web-sri">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>web.sri</code></div>
+<h4><span class="box"></span>サブリソース完全性（SRI）</h4>
+<p class="lead">公開CDNから読み込んでいる 2 件のリソースのうち、2 件に integrity 属性がありません。</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>公開CDNからバージョン固定のファイルを読み込む &lt;script&gt; および &lt;link&gt; タグに、integrity 属性と crossorigin 属性を追加してください。または、それらのファイルを自社サーバーで配信します。</p></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>integrity 属性なし</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js</code></dd></div><div><dt>integrity 属性なし</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" rel="noopener noreferrer">MDN: Subresource Integrity</a> · <a href="https://www.w3.org/TR/SRI/" rel="noopener noreferrer">W3C: Subresource Integrity</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article>
+<article class="finding finding--recommendation task" id="web-version-disclosure">
+<div class="tags"><span class="pill pill--recommendation">改善推奨</span><span>重要度：<strong>低</strong></span><code>web.version-disclosure</code></div>
+<h4><span class="box"></span>ソフトウェアバージョンの公開</h4>
+<p class="lead">ソフトウェアのバージョンが公開されています：PHP 7.4.33, WordPress 6.4.3</p>
+<div class="cols">
+<div><h5>推奨される対応</h5><p>サーバーとアプリケーションの設定で、ヘッダーやページのHTMLにバージョン番号を出力しないようにしてください。</p><p class="small muted eg">設定例（WordPress）</p><pre><code>// functions.php: remove the generator meta tag
+remove_action(&#39;wp_head&#39;, &#39;wp_generator&#39;);</code></pre><p class="small muted eg">設定例（PHP）</p><pre><code>; php.ini
+expose_php = Off</code></pre><p class="small muted eg">設定例（Apache）</p><pre><code>ServerTokens Prod
+ServerSignature Off</code></pre></div>
+<div><h5>確認された内容</h5><dl class="evidence"><div><dt>x-powered-by header</dt><dd><code>PHP/7.4.33</code></dd></div><div><dt>meta generator</dt><dd><code>WordPress 6.4.3</code></dd></div></dl>
+<p class="when">確認日時：2026年12月8日 01:30 UTC</p></div>
+</div>
+<p class="refs">参考資料：<a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server" rel="noopener noreferrer">OWASP WSTG: Fingerprint Web Server</a></p>
+<dl class="signoff"><div><dt>担当者</dt><dd></dd></div><div><dt>期限</dt><dd></dd></div><div><dt>完了日</dt><dd></dd></div></dl>
+</article></section>
+<section id="scope">
+<h2>診断の範囲と限界</h2>
+<p>本レポートは、インターネット上から誰でも確認できる情報をもとに、Webサイトのセキュリティに関する設定状況をまとめたものです。DNSレコードの参照、TLS接続の確立、および少数の通常のWebリクエストのみを行っています。ログインの試行、脆弱性の悪用、Webサイトへの変更は一切行っていません。</p>
+<ul class="limits"><li>本診断はペネトレーションテストや脆弱性診断ではありません。SQLインジェクション、アクセス制御の不備、業務ロジックの欠陥など、アプリケーション内部の問題は対象外です。</li><li>確認したのは上記アドレス（リダイレクト後）のページのみで、サイト全体ではありません。</li><li>結果は診断時点、かつ診断を実行したネットワーク環境からの観測に基づきます。CDNやファイアウォールは、接続元によって異なる応答を返すことがあります。</li><li>ソフトウェアのバージョンは、サイトが公開している情報から読み取っています。ベンダーがバージョン番号を変えずにセキュリティ修正を適用している場合があるため、バージョンに基づく指摘は「潜在的リスク」として、確認をお願いする位置づけです。</li><li>指摘事項がないことは、Webサイトが安全であることを意味しません。確認した項目の範囲で問題が見つからなかった、という意味です。</li></ul>
+
+<h3>結果の分類</h3>
+<dl class="legend"><dt><span class="pill pill--issue">確認済みの問題</span></dt><dd>直接の証拠により確認できた設定上の問題です。</dd><dt><span class="pill pill--risk">潜在的リスク</span></dt><dd>問題の可能性を示す情報がありますが、外部からは確定できないものです。</dd><dt><span class="pill pill--recommendation">改善推奨</span></dt><dd>導入が望ましい強化策です。未導入であること自体は脆弱性ではありません。</dd><dt><span class="pill pill--unverified">確認不可</span></dt><dd>判定に必要な情報が得られず、結論を出せなかった項目です。</dd><dt><span class="pill pill--info">参考情報</span></dt><dd>評価を伴わない、参考としての観測結果です。</dd><dt><span class="pill pill--pass">問題なし</span></dt><dd>確認の結果、問題はありませんでした。</dd><dt><span class="pill pill--not_applicable">対象外</span></dt><dd>このWebサイトには当てはまらない項目です。</dd></dl>
+
+</section>
+<footer><p>本レポートは情報提供を目的としています。外部から確認できる設定のみに基づいており、Webサイトの安全性を保証するものではありません。</p><p>「確認された内容」の値は、診断対象サイトおよび公開レジストリの応答をそのまま引用したものです。</p><p>web-security-audit により生成 0.1.0</p></footer>
+</div>
+</body>
+</html>

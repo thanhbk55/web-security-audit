@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="generator" content="web-security-audit">
+<title>웹사이트 보안 설정 점검 보고서: www.example.co.jp</title>
+<style>
+:root{--ink:#17212f;--muted:#5a6575;--line:#dde3ea;--soft:#f4f6f9;--paper:#fff;--accent:#1d4f7c;
+--issue:#b42318;--issue-bg:#fef3f2;--risk:#b54708;--risk-bg:#fff4e8;--rec:#1a5fb4;--rec-bg:#eef5ff;
+--pass:#0b6b43;--pass-bg:#eaf7f0;--unv:#4b5565;--unv-bg:#f1f3f6;--info:#3f4a8a;--info-bg:#f0f2fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;line-height:1.8}
+html:lang(ko) body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;word-break:keep-all}
+html:lang(zh) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.75}
+.page{max-width:980px;margin:0 auto;background:var(--paper);padding:0 56px 48px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.cover{border-top:6px solid var(--accent);padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-height:36px;margin-bottom:28px;font-weight:650;font-size:16px;color:var(--ink)}
+.brand img{max-height:44px;max-width:200px}
+.doc-type{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+html:lang(ja) .doc-type,html:lang(ko) .doc-type,html:lang(zh) .doc-type{letter-spacing:.06em}
+h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.site-label{margin:6px 0 0;color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:26px 0 0;padding:0}
+.meta div{min-width:0}
+.meta dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.meta dd{margin:2px 0 0;overflow-wrap:anywhere}
+section{padding-top:34px}
+h2{margin:0 0 16px;font-size:20px;line-height:1.3;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{margin:30px 0 4px;font-size:16.5px}
+h4{margin:0;font-size:15.5px;line-height:1.4}
+h5{margin:14px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+code{overflow-wrap:anywhere}
+pre{margin:8px 0 0;padding:12px 14px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.verdict{border-left:5px solid var(--unv);background:var(--unv-bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.verdict-title{margin:0 0 2px;font-size:19px;font-weight:700}
+.verdict p:last-child{margin:0}
+.verdict--action_required{border-color:var(--issue);background:var(--issue-bg)}.verdict--action_required .verdict-title{color:var(--issue)}
+.verdict--attention_recommended{border-color:var(--risk);background:var(--risk-bg)}.verdict--attention_recommended .verdict-title{color:var(--risk)}
+.verdict--minor_improvements{border-color:var(--rec);background:var(--rec-bg)}.verdict--minor_improvements .verdict-title{color:var(--rec)}
+.verdict--no_issues_found{border-color:var(--pass);background:var(--pass-bg)}.verdict--no_issues_found .verdict-title{color:var(--pass)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:18px 0 6px;padding:0}
+.tile{border:1px solid var(--line);border-top:4px solid var(--unv);border-radius:8px;padding:12px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile--issue{border-top-color:var(--issue)}.tile--issue b{color:var(--issue)}
+.tile--risk{border-top-color:var(--risk)}.tile--risk b{color:var(--risk)}
+.tile--recommendation{border-top-color:var(--rec)}.tile--recommendation b{color:var(--rec)}
+.tile--pass{border-top-color:var(--pass)}.tile--pass b{color:var(--pass)}
+.tile.is-zero b{color:var(--muted)}
+.notice{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:13.5px}
+.notes{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:8px}
+.notes h3{margin:0 0 8px}.notes ul{margin:0 0 10px;padding-left:20px}
+.wide{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap,td.key{white-space:nowrap}
+.item-title{font-weight:650}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.7;white-space:nowrap;border:1px solid transparent}
+.pill--issue{color:var(--issue);background:var(--issue-bg);border-color:#f5c6c0}
+.pill--risk{color:var(--risk);background:var(--risk-bg);border-color:#f6d3a8}
+.pill--recommendation{color:var(--rec);background:var(--rec-bg);border-color:#c3dafb}
+.pill--pass{color:var(--pass);background:var(--pass-bg);border-color:#b9e3cd}
+.pill--unverified,.pill--not_applicable{color:var(--unv);background:var(--unv-bg);border-color:#d5dae2}
+.pill--info{color:var(--info);background:var(--info-bg);border-color:#cfd5f2}
+.prio{display:inline-block;min-width:30px;text-align:center;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;background:var(--unv)}
+.prio--P1{background:var(--issue)}.prio--P2{background:var(--risk)}.prio--P3{background:#5d6b7e}
+.cat-desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.finding{border:1px solid var(--line);border-left:5px solid var(--unv);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.finding--issue{border-left-color:var(--issue)}.finding--risk{border-left-color:var(--risk)}.finding--recommendation{border-left-color:var(--rec)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.lead{margin:6px 0 4px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.cols>div{min-width:0}
+.evidence{margin:0;display:grid;grid-template-columns:1fr;gap:6px}
+.evidence dt{font-size:12.5px;color:var(--muted)}
+.evidence dd{margin:0}
+.evidence code{display:block;background:#f6f8fa;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.when{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.eg{margin:10px 0 0}
+.refs{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.delta{list-style:none;margin:0 0 14px;padding:0}
+.delta li{padding:8px 0;border-bottom:1px solid var(--line)}
+.delta-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:650}
+.mark{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;color:#fff;font-size:13px;font-weight:700;background:var(--unv)}
+.mark--resolved{background:var(--pass)}.mark--new{background:var(--issue)}.mark--changed{background:var(--risk)}
+.pill--new{color:var(--issue);background:#fff;border-color:var(--issue)}
+.finding.keep{break-inside:avoid;padding:12px 18px;margin-bottom:10px}.finding.keep .cols p{margin-bottom:0}.finding.keep h5{margin-top:8px}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px;background:#fff}
+.tags code{margin-left:auto;color:var(--muted)}
+.signoff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0;break-inside:avoid}
+.signoff dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.signoff dd{margin:0;height:24px;border-bottom:1px solid var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:14px 0 4px;padding:0}
+.tally b{margin-left:4px;font-variant-numeric:tabular-nums}
+h2 .prio{vertical-align:3px;margin-right:4px}
+h2 .count{color:var(--muted);font-weight:400}
+.brieflist{list-style:none;margin:0;padding:0}
+.brieflist li{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:4px 20px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.t-executive td{padding-top:7px;padding-bottom:7px}
+.t-executive .delta li{padding:5px 0}
+.pointer{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13.5px}
+.legend dd{margin:0}
+.limits{margin:0;padding-left:20px}
+.limits li{margin-bottom:6px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px}
+@media screen and (max-width:760px){.brieflist li{grid-template-columns:1fr}.signoff{grid-template-columns:1fr}.page{padding:0 20px 32px}.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}h1{font-size:26px}
+ .wide{-webkit-overflow-scrolling:touch}.wide.scroll table{min-width:660px}}
+@page{size:A4;margin:14mm 13mm}
+@media print{body{background:#fff;font-size:9.5pt;line-height:1.5}html:lang(ja) body,html:lang(ko) body,html:lang(zh) body{line-height:1.65}.page{max-width:none;padding:0;box-shadow:none}
+ h1{font-size:24pt}h2{font-size:14pt;margin-bottom:10px}.finding{padding:10px 14px;margin-bottom:9px}.lead{font-size:10pt}pre,code{font-size:8pt}.cover{padding:22px 0 18px}.brand{margin-bottom:18px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wide{overflow:visible}table{font-size:9.5pt}h2,h3,h4,h5{break-after:avoid}tr,.verdict,.tile{break-inside:avoid}section{padding-top:16px}a{color:inherit;text-decoration:none}
+ .finding{break-inside:auto}.finding .tags,.finding h4,.finding .lead,.finding h5,.eg{break-after:avoid}pre,.evidence div,.refs,.when{break-inside:avoid}}
+:root{--accent:#1d4f7c}</style>
+</head>
+<body class="t-full">
+<div class="page">
+<header class="cover">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhbXBsZSBsb2dvIj4KICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbD0iIzFkNGY3YyIvPgogIDxwYXRoIGQ9Ik0xMiAyMy41bDcgNyAxMy0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt=""><span>샘플웹제작 주식회사</span></div>
+<p class="doc-type">웹사이트 보안 설정 점검 보고서</p>
+<h1>www.example.co.jp</h1>
+<p class="site-label">기업 홈페이지</p>
+<dl class="meta"><div><dt>대상 웹사이트</dt><dd><code>https://www.example.co.jp/</code></dd></div><div><dt>점검 일시</dt><dd>2026년 12월 8일 01:30 UTC</dd></div><div><dt>수신처</dt><dd>샘플상사 주식회사 귀중</dd></div><div><dt>작성자</dt><dd>샘플웹제작 주식회사</dd></div><div><dt>식별된 기술</dt><dd>Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3</dd></div></dl>
+</header>
+<section id="summary">
+<h2>종합 요약</h2>
+<div class="verdict verdict--attention_recommended"><p class="verdict-title">개선 권장</p><p>긴급한 문제는 발견되지 않았으나, 일정을 잡아 개선해야 할 항목이 일부 있습니다.</p></div>
+<p>www.example.co.jp에 대해 41개 항목을 점검하였습니다. 확인된 문제 2건, 잠재적 위험 1건, 권고 사항 13건, 통과 17건, 확인 불가 0건입니다.</p>
+<ul class="tiles"><li class="tile tile--issue"><b>2</b><span>확인된 문제</span></li><li class="tile tile--risk"><b>1</b><span>잠재적 위험</span></li><li class="tile tile--recommendation"><b>13</b><span>권고 사항</span></li><li class="tile tile--pass"><b>17</b><span>통과</span></li><li class="tile tile--unverified is-zero"><b>0</b><span>확인 불가</span></li></ul>
+
+<div class="notes"><h3>점검자 의견</h3><p>지난달 점검 이후 개선이 이루어졌습니다. HTTP에서 HTTPS로의 리디렉션과 DMARC 보고서 수신이 설정되었습니다.</p>
+<ul><li><strong>다음 단계:</strong> HTTPS 전용 구성이 정상 동작하고 있으므로, 같은 유지보수 일정에 세션 쿠키의 <code>Secure</code> 속성 추가와 HSTS 적용을 함께 진행하시기를 권장합니다.</li><li><strong>PHP 7.4</strong>는 계획적인 대응이 필요한 항목입니다. 2022년 11월에 보안 지원이 종료되었습니다. 호스팅 사업자가 보안 수정을 자체적으로 적용하고 있는지 확인하신 후, 지원 중인 버전으로의 업그레이드 일정을 수립해 주시기 바랍니다.</li></ul></div>
+</section>
+<section id="actions">
+<h2>권장 조치(우선순위순)</h2>
+<div class="wide scroll"><table><thead><tr><th style="width:15%">우선순위</th><th>점검 항목</th><th style="width:16%">분야</th><th style="width:20%">분류</th></tr></thead><tbody><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">단기 조치</span></td>
+<td><span class="item-title">쿠키 Secure 속성</span><br><span class="small">세션용으로 보이는 쿠키에 Secure 속성이 없습니다: PHPSESSID</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--issue">확인된 문제</span><br><span class="small muted">심각도: 중간</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">단기 조치</span></td>
+<td><span class="item-title">오래된 구성 요소</span><br><span class="small">사이트가 공개하는 버전 번호로 볼 때 오래된 구성 요소가 사용되고 있는 것으로 보입니다: PHP 7.4.33, Bootstrap 3.3.7. 벤더가 버전을 바꾸지 않고 수정 사항을 백포트하는 경우도 있으므로 확인하시기 바랍니다.</span></td>
+<td class="small">웹사이트 소프트웨어 및 콘텐츠</td><td><span class="pill pill--risk">잠재적 위험</span><br><span class="small muted">심각도: 중간</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">단기 조치</span></td>
+<td><span class="item-title">DMARC(위조 메일 처리)</span><br><span class="small">DMARC가 모니터링 모드(p=none)입니다. 위조 메일은 보고되지만 그대로 전달됩니다.</span></td>
+<td class="small">이메일 사칭 방지</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 중간</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">단기 조치</span></td>
+<td><span class="item-title">Content Security Policy(CSP)</span><br><span class="small">사이트가 Content-Security-Policy를 전송하지 않습니다.</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 중간</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">단기 조치</span></td>
+<td><span class="item-title">HTTP Strict Transport Security(HSTS)</span><br><span class="small">사이트가 Strict-Transport-Security 헤더를 전송하지 않습니다.</span></td>
+<td class="small">HTTPS 및 인증서</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 중간</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">사용 중단된 TLS 버전(1.0/1.1)</span><br><span class="small">서버가 아직 TLS 1.0, TLS 1.1 연결을 허용하고 있습니다.</span></td>
+<td class="small">HTTPS 및 인증서</td><td><span class="pill pill--issue">확인된 문제</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">쿠키 SameSite 속성</span><br><span class="small">세션용으로 보이는 쿠키에 SameSite가 지정되어 있지 않습니다: PHPSESSID</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">CAA(인증서 발급 허용 인증기관)</span><br><span class="small">example.co.jp 도메인에는 CAA 레코드가 없어, 어떤 인증기관이든 이 도메인의 인증서를 발급할 수 있습니다.</span></td>
+<td class="small">DNS 및 도메인</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">DNSSEC</span><br><span class="small">example.co.jp 도메인은 DNSSEC으로 서명되어 있지 않습니다.</span></td>
+<td class="small">DNS 및 도메인</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">DKIM(메일 서명)</span><br><span class="small">1024비트 DKIM 키가 게시되어 있습니다. 현재는 2048비트가 권장됩니다.</span></td>
+<td class="small">이메일 사칭 방지</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">MTA-STS(메일 전송 암호화)</span><br><span class="small">example.co.jp 도메인은 메일을 수신하지만 MTA-STS 정책을 게시하고 있지 않습니다.</span></td>
+<td class="small">이메일 사칭 방지</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">사용 중단된 보안 헤더</span><br><span class="small">사이트가 사용 중단된 헤더를 전송하고 있습니다: X-XSS-Protection</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">Permissions-Policy</span><br><span class="small">Permissions-Policy가 설정되어 있지 않으며, 페이지가 서드파티 호스트 2곳에서 스크립트를 불러오고 있습니다.</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">X-Content-Type-Options</span><br><span class="small">사이트가 X-Content-Type-Options 헤더를 전송하지 않습니다.</span></td>
+<td class="small">브라우저 보호 기능</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">하위 리소스 무결성(SRI)</span><br><span class="small">공개 CDN에서 불러오는 리소스 2개 중 2개에 integrity 속성이 없습니다.</span></td>
+<td class="small">웹사이트 소프트웨어 및 콘텐츠</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">여유 시 조치</span></td>
+<td><span class="item-title">소프트웨어 버전 노출</span><br><span class="small">사이트가 소프트웨어 버전을 노출하고 있습니다: PHP 7.4.33, WordPress 6.4.3</span></td>
+<td class="small">웹사이트 소프트웨어 및 콘텐츠</td><td><span class="pill pill--recommendation">권고 사항</span><br><span class="small muted">심각도: 낮음</span></td></tr></tbody></table></div>
+</section>
+<section id="changes">
+<h2>이전 점검 이후 변경 사항</h2>
+<p class="muted">2026년 11월 10일 점검 결과와 비교하였습니다.</p>
+
+<div class="delta-head"><span class="mark mark--resolved">✓</span>해결 (2)</div><ul class="delta"><li><span class="item-title">인증서 유효 기간</span><br><span class="muted">인증서는 2027년 2월 16일까지 유효합니다(69일 남음).</span></li><li><span class="item-title">HTTP에서 HTTPS로의 리디렉션</span><br><span class="muted">일반 HTTP 요청이 HTTPS로 리디렉션됩니다.</span></li></ul>
+<div class="delta-head"><span class="mark mark--new">!</span>신규 (1)</div><ul class="delta"><li><span class="item-title">하위 리소스 무결성(SRI)</span><br><span class="pill pill--recommendation">권고 사항</span> 공개 CDN에서 불러오는 리소스 2개 중 2개에 integrity 속성이 없습니다.</li></ul>
+<div class="delta-head"><span class="mark mark--changed">↕</span>변경 (1)</div><ul class="delta"><li><span class="item-title">DMARC(위조 메일 처리)</span><br><span class="muted">잠재적 위험 (중간) → </span><span class="pill pill--recommendation">권고 사항</span> DMARC가 모니터링 모드(p=none)입니다. 위조 메일은 보고되지만 그대로 전달됩니다.</li></ul>
+
+<h3>확인된 설정 변경</h3><div class="wide scroll"><table><thead><tr><th style="width:24%"></th><th>이전</th><th>현재</th></tr></thead><tbody><tr><td class="key"><code>email.dmarc</code></td><td>–</td><td><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></td></tr><tr><td class="key"><code>web.third-party-script-hosts</code></td><td><code>www.googletagmanager.com</code></td><td><code>maxcdn.bootstrapcdn.com, www.googletagmanager.com</code></td></tr></tbody></table></div>
+</section>
+<section id="areas">
+<h2>분야별 결과</h2>
+<div class="wide scroll"><table><thead><tr><th>분야</th><th class="num">확인된 문제</th><th class="num">잠재적 위험</th><th class="num">권고 사항</th><th class="num">통과</th><th class="num">확인 불가</th></tr></thead><tbody><tr><td><span class="item-title">HTTPS 및 인증서</span><br><span class="small muted">방문자가 올바르게 인증된 암호화 연결로 사이트에 접속하는지 여부.</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">8</td><td class="num">0</td></tr><tr><td><span class="item-title">브라우저 보호 기능</span><br><span class="small muted">브라우저에 방문자 보호 방법을 지시하는 응답 헤더와 쿠키 설정.</span></td><td class="num">1</td><td class="num">0</td><td class="num">5</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">이메일 사칭 방지</span><br><span class="small muted">타인이 도메인 이름을 사칭하여 이메일을 보내지 못하도록 막는 DNS 레코드.</span></td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr><tr><td><span class="item-title">DNS 및 도메인</span><br><span class="small muted">도메인 등록 상태와 DNS 설정의 건전성.</span></td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">웹사이트 소프트웨어 및 콘텐츠</span><br><span class="small muted">사이트가 자체 소프트웨어에 관해 드러내는 정보와 사이트가 불러오는 서드파티 코드.</span></td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr></tbody></table></div>
+</section>
+<section id="details"><h2>발견 사항 상세</h2><h3>HTTPS 및 인증서</h3><p class="cat-desc">방문자가 올바르게 인증된 암호화 연결로 사이트에 접속하는지 여부.</p><article class="finding finding--recommendation" id="https-hsts">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>중간</strong></span><span><span class="prio prio--P2">P2</span> 단기 조치</span></div>
+<h4>HTTP Strict Transport Security(HSTS)</h4>
+<p class="lead">사이트가 Strict-Transport-Security 헤더를 전송하지 않습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>https://www.example.co.jp/의 응답</dt><dd><code>Strict-Transport-Security 헤더 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>HSTS는 브라우저가 해당 사이트에 항상 HTTPS로 접속하도록 지시합니다. HSTS가 없으면 같은 네트워크에 있는 공격자가 방문자의 암호화되지 않은 첫 요청을 가로채어, 방문자를 가짜 HTTP 버전 사이트에 계속 머물게 할 수 있습니다.</p><h5>권장 조치</h5><p>모든 HTTPS 응답에 Strict-Transport-Security 헤더를 전송하시기 바랍니다. 처음에는 짧은 max-age 값으로 시작하고, 모든 기능이 HTTPS에서 정상 동작하는 것을 확인한 뒤 6개월 이상(일반적으로 1년)으로 늘립니다. includeSubDomains는 모든 하위 도메인이 HTTPS를 지원하는 경우에만 추가하시기 바랍니다.</p><p class="small muted eg">설정 예시(Apache)</p><pre><code>Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc6797" rel="noopener noreferrer">RFC 6797: HTTP Strict Transport Security (HSTS)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" rel="noopener noreferrer">MDN: Strict-Transport-Security</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://hstspreload.org/" rel="noopener noreferrer">HSTS Preload List submission requirements</a></p>
+</article>
+<article class="finding finding--issue" id="tls-legacy-versions">
+<div class="tags"><span class="pill pill--issue">확인된 문제</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>사용 중단된 TLS 버전(1.0/1.1)</h4>
+<p class="lead">서버가 아직 TLS 1.0, TLS 1.1 연결을 허용하고 있습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>TLS 1.0</dt><dd><code>지원</code></dd></div><div><dt>TLS 1.1</dt><dd><code>지원</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>TLS 1.0과 1.1은 2021년에 공식적으로 사용 중단되었으며, 최신 브라우저에서는 더 이상 쓰이지 않습니다. 이 버전을 활성화된 상태로 두면 취약한 것으로 알려진 암호화 방식을 계속 사용할 수 있게 되고, PCI DSS와 같은 컴플라이언스 기준도 충족하지 못합니다.</p><h5>권장 조치</h5><p>웹 서버, 로드 밸런서 또는 CDN에서 최소 프로토콜 버전을 TLS 1.2로 설정하시기 바랍니다.</p><p class="small muted eg">설정 예시(Apache)</p><pre><code>SSLProtocol -all +TLSv1.2 +TLSv1.3</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc8996" rel="noopener noreferrer">RFC 8996: Deprecating TLS 1.0 and TLS 1.1</a> · <a href="https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html" rel="noopener noreferrer">IPA / CRYPTREC「TLS暗号設定ガイドライン」</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" rel="noopener noreferrer">MDN: Transport Layer Security</a></p>
+</article>
+<h3>브라우저 보호 기능</h3><p class="cat-desc">브라우저에 방문자 보호 방법을 지시하는 응답 헤더와 쿠키 설정.</p><article class="finding finding--issue" id="cookies-secure">
+<div class="tags"><span class="pill pill--issue">확인된 문제</span><span>심각도: <strong>중간</strong></span><span><span class="prio prio--P2">P2</span> 단기 조치</span></div>
+<h4>쿠키 Secure 속성</h4>
+<p class="lead">세션용으로 보이는 쿠키에 Secure 속성이 없습니다: PHPSESSID</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>Secure 없음; HttpOnly; SameSite 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>Secure 속성이 없는 쿠키는 암호화되지 않은 HTTP로도 전송되어 가로채일 수 있습니다. 로그인 쿠키라면 이는 곧 계정 탈취를 의미합니다.</p><h5>권장 조치</h5><p>세션 쿠키와 로그인 쿠키부터 시작하여 모든 쿠키에 Secure 속성을 추가하시기 바랍니다.</p><p class="small muted eg">설정 예시(PHP)</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">설정 예시(Apache)</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" rel="noopener noreferrer">MDN: Set-Cookie</a> · <a href="https://www.ipa.go.jp/security/vuln/websecurity/about.html" rel="noopener noreferrer">IPA「安全なウェブサイトの作り方」</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Session Management</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-csp">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>중간</strong></span><span><span class="prio prio--P2">P2</span> 단기 조치</span></div>
+<h4>Content Security Policy(CSP)</h4>
+<p class="lead">사이트가 Content-Security-Policy를 전송하지 않습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>https://www.example.co.jp/의 응답</dt><dd><code>Content-Security-Policy 헤더 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>Content Security Policy는 페이지가 불러올 수 있는 스크립트와 리소스를 제한합니다. 공격자가 페이지에 스크립트를 삽입하는 데 성공하더라도(크로스 사이트 스크립팅, XSS) 그 피해를 억제하는, 브라우저 측의 핵심 방어 수단입니다.</p><h5>권장 조치</h5><p>사이트에 필요한 스크립트 출처만 허용하는 Content-Security-Policy를 정의하시기 바랍니다. 먼저 Report-Only 모드로 도입하여 위반 보고 내용을 검토한 뒤 강제 적용으로 전환합니다. &#39;unsafe-inline&#39;보다는 nonce 또는 해시 사용을 권장합니다.</p><p class="small muted eg">설정 예시(Apache)</p><pre><code>Header always set Content-Security-Policy-Report-Only &quot;default-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;self&#39;&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" rel="noopener noreferrer">MDN: Content Security Policy (CSP)</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Content Security Policy</a> · <a href="https://www.w3.org/TR/CSP3/" rel="noopener noreferrer">W3C: Content Security Policy Level 3</a></p>
+</article>
+<article class="finding finding--recommendation" id="cookies-samesite">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>쿠키 SameSite 속성</h4>
+<p class="lead">세션용으로 보이는 쿠키에 SameSite가 지정되어 있지 않습니다: PHPSESSID</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>Secure 없음; HttpOnly; SameSite 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>SameSite는 다른 웹사이트에서 발생시킨 요청에 브라우저가 쿠키를 첨부하지 않도록 하여 크로스 사이트 요청 위조(CSRF)를 차단합니다. 브라우저마다 적용하는 기본값이 같지는 않습니다.</p><h5>권장 조치</h5><p>세션 쿠키에 SameSite=Lax(또는 Strict) 속성을 설정하시기 바랍니다. SameSite=None; Secure 조합은 크로스 사이트 환경에서 동작해야 하는 쿠키에만 사용합니다.</p><p class="small muted eg">설정 예시(PHP)</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">설정 예시(Apache)</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value" rel="noopener noreferrer">MDN: Set-Cookie SameSite attribute</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Cross-Site Request Forgery Prevention</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-deprecated">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>사용 중단된 보안 헤더</h4>
+<p class="lead">사이트가 사용 중단된 헤더를 전송하고 있습니다: X-XSS-Protection</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>X-XSS-Protection</dt><dd><code>1; mode=block</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>과거에 권장되던 일부 헤더는 현재 브라우저에서 무시되거나 오히려 문제를 일으킬 수 있습니다. 그대로 두면 보호받고 있다는 잘못된 안도감을 줍니다.</p><h5>권장 조치</h5><p>사용 중단된 헤더를 제거하시기 바랍니다. X-XSS-Protection은 Content-Security-Policy로, Feature-Policy는 Permissions-Policy로 대체합니다.</p></div>
+</div>
+<p class="refs">참고 자료: <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" rel="noopener noreferrer">MDN: X-XSS-Protection</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-permissions-policy">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>Permissions-Policy</h4>
+<p class="lead">Permissions-Policy가 설정되어 있지 않으며, 페이지가 서드파티 호스트 2곳에서 스크립트를 불러오고 있습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>https://www.example.co.jp/의 응답</dt><dd><code>Permissions-Policy 헤더 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>Permissions-Policy는 사이트에서 사용하지 않는 브라우저 기능(카메라, 마이크, 위치 정보 등)을 꺼 두어, 페이지에서 실행되는 서드파티 코드가 해당 기능을 요청하지 못하도록 합니다.</p><h5>권장 조치</h5><p>사용하지 않는 기능을 비활성화하는 Permissions-Policy를 전송하시기 바랍니다(예: &quot;geolocation=(), camera=(), microphone=()&quot;).</p><p class="small muted eg">설정 예시(Apache)</p><pre><code>Header always set Permissions-Policy &quot;geolocation=(), camera=(), microphone=()&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy" rel="noopener noreferrer">MDN: Permissions-Policy</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-x-content-type-options">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>X-Content-Type-Options</h4>
+<p class="lead">사이트가 X-Content-Type-Options 헤더를 전송하지 않습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>https://www.example.co.jp/의 응답</dt><dd><code>X-Content-Type-Options 헤더 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>&quot;nosniff&quot;가 지정되지 않으면 브라우저가 파일 내용을 보고 유형을 추측할 수 있으며, 이로 인해 업로드된 파일이나 사용자가 제공한 파일이 스크립트로 실행될 수 있습니다.</p><h5>권장 조치</h5><p>모든 응답에 &quot;X-Content-Type-Options: nosniff&quot; 헤더를 전송하시기 바랍니다.</p><p class="small muted eg">설정 예시(Apache)</p><pre><code>Header always set X-Content-Type-Options &quot;nosniff&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" rel="noopener noreferrer">MDN: X-Content-Type-Options</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<h3>이메일 사칭 방지</h3><p class="cat-desc">타인이 도메인 이름을 사칭하여 이메일을 보내지 못하도록 막는 DNS 레코드.</p><article class="finding finding--recommendation" id="email-dmarc">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>중간</strong></span><span><span class="prio prio--P2">P2</span> 단기 조치</span></div>
+<h4>DMARC(위조 메일 처리)</h4>
+<p class="lead">DMARC가 모니터링 모드(p=none)입니다. 위조 메일은 보고되지만 그대로 전달됩니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>TXT _dmarc.example.co.jp</dt><dd><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>DMARC는 보낸 사람(From) 주소의 도메인을 위조한 메일을 어떻게 처리할지 수신 메일 서버에 알려 주고, 그 내역을 도메인 소유자에게 보고서로 보내 줍니다. 강제력 있는 DMARC 정책이 없으면 누구나 조직의 이름으로 그럴듯한 이메일을 보낼 수 있습니다. 주요 메일 서비스 업체는 대량 발신자에게 DMARC를 요구하고 있습니다.</p><h5>권장 조치</h5><p>정상적인 메일 발신원이 모두 SPF 또는 DKIM 인증을 통과할 때까지 DMARC 보고서를 검토한 뒤, 정책을 p=quarantine으로, 이후 p=reject로 강화하시기 바랍니다.</p><p class="small muted eg">설정 예시(DNS)</p><pre><code>_dmarc.example.co.jp.  IN TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.co.jp&quot;</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc9989" rel="noopener noreferrer">RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a> · <a href="https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000184.html" rel="noopener noreferrer">総務省・警察庁・経済産業省「フィッシング対策の強化について（DMARC導入の要請）」</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-dkim">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>DKIM(메일 서명)</h4>
+<p class="lead">1024비트 DKIM 키가 게시되어 있습니다. 현재는 2048비트가 권장됩니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>google._domainkey.example.co.jp</dt><dd><code>RSA 1024비트</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>DKIM은 발송 메일에 디지털 서명을 추가하여, 메일이 실제로 해당 도메인에서 발송되었고 변조되지 않았음을 수신 서버가 검증할 수 있게 합니다. DMARC는 DKIM에 의존합니다.</p><h5>권장 조치</h5><p>해당 도메인의 메일을 발송하는 각 서비스에서 DKIM 서명을 활성화하고, 서비스가 제공하는 공개 키를 게시하시기 바랍니다. 키는 2048비트 RSA 키를 사용합니다.</p></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc6376" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM) Signatures</a> · <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener noreferrer">RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-mta-sts">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>MTA-STS(메일 전송 암호화)</h4>
+<p class="lead">example.co.jp 도메인은 메일을 수신하지만 MTA-STS 정책을 게시하고 있지 않습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>TXT _mta-sts.example.co.jp</dt><dd><code>레코드 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>MTA-STS는 다른 메일 서버가 검증된 암호화 연결로만 해당 도메인에 메일을 전송하도록 지시하여, 수신 메일이 가로채이거나 암호화 수준이 낮춰지는 것(다운그레이드)을 방지합니다.</p><h5>권장 조치</h5><p>MTA-STS 정책을 게시하시기 바랍니다(_mta-sts의 TXT 레코드와 https://mta-sts.&lt;도메인&gt;/.well-known/mta-sts.txt의 정책 파일). TLS 보고와 함께 testing 모드로 시작한 뒤 enforce로 전환합니다.</p><p class="small muted eg">설정 예시(DNS)</p><pre><code>_mta-sts.example.co.jp.  IN TXT  &quot;v=STSv1; id=20260101000000&quot;
+
+# https://mta-sts.example.co.jp/.well-known/mta-sts.txt
+version: STSv1
+mode: testing
+mx: aspmx.l.google.com
+max_age: 86400</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc8461" rel="noopener noreferrer">RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)</a></p>
+</article>
+<h3>DNS 및 도메인</h3><p class="cat-desc">도메인 등록 상태와 DNS 설정의 건전성.</p><article class="finding finding--recommendation" id="dns-caa">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>CAA(인증서 발급 허용 인증기관)</h4>
+<p class="lead">example.co.jp 도메인에는 CAA 레코드가 없어, 어떤 인증기관이든 이 도메인의 인증서를 발급할 수 있습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>CAA www.example.co.jp … example.co.jp</dt><dd><code>CAA 레코드 없음</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>CAA 레코드는 해당 도메인의 인증서를 발급할 수 있는 인증기관을 지정합니다. 다른 곳에서 실수나 부정한 방법으로 인증서가 발급될 가능성을 줄여 줍니다.</p><h5>권장 조치</h5><p>사용 중인 인증기관을 지정한 CAA 레코드를 게시하시기 바랍니다. 레코드를 추가하기 전에 호스팅, CDN 및 기타 서비스가 어떤 인증기관을 이용하는지 확인하시기 바랍니다.</p><p class="small muted eg">설정 예시(DNS)</p><pre><code>example.co.jp.  IN CAA  0 issue &quot;letsencrypt.org&quot;
+example.co.jp.  IN CAA  0 iodef &quot;mailto:security@example.co.jp&quot;
+; letsencrypt.org matches the issuer of the current certificate (Let&#39;s Encrypt). Add every other CA your services use.</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc8659" rel="noopener noreferrer">RFC 8659: DNS Certification Authority Authorization (CAA) Resource Record</a> · <a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" rel="noopener noreferrer">CA/Browser Forum: Baseline Requirements for TLS Server Certificates</a></p>
+</article>
+<article class="finding finding--recommendation" id="dns-dnssec">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>DNSSEC</h4>
+<p class="lead">example.co.jp 도메인은 DNSSEC으로 서명되어 있지 않습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>DS example.co.jp</dt><dd><code>nodata</code></dd></div><div><dt>DNSKEY example.co.jp</dt><dd><code>nodata</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>DNSSEC은 DNS 응답에 서명하여, 방문자에게 전달되는 도중에 응답이 위조되지 못하도록 합니다. DNSSEC 설정이 잘못된 상태는 설정하지 않은 것보다 더 나쁩니다. 검증을 수행하는 리졸버가 해당 도메인의 조회 자체를 거부하기 때문입니다.</p><h5>권장 조치</h5><p>DNS 서비스 업체에서 DNSSEC을 활성화하고 도메인 등록대행자에 DS 레코드를 등록하시기 바랍니다. DNSSEC 설정이 잘못된 상태라면 먼저 등록대행자 쪽의 DS 레코드를 수정하거나 삭제합니다.</p></div>
+</div>
+<p class="refs">참고 자료: <a href="https://www.rfc-editor.org/rfc/rfc9364" rel="noopener noreferrer">RFC 9364: DNS Security Extensions (DNSSEC)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9905" rel="noopener noreferrer">RFC 9905: Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms</a> · <a href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en" rel="noopener noreferrer">ICANN: DNSSEC – What Is It and Why Is It Important?</a> · <a href="https://jprs.jp/dnssec/" rel="noopener noreferrer">JPRS: DNSSEC 関連情報</a></p>
+</article>
+<h3>웹사이트 소프트웨어 및 콘텐츠</h3><p class="cat-desc">사이트가 자체 소프트웨어에 관해 드러내는 정보와 사이트가 불러오는 서드파티 코드.</p><article class="finding finding--risk" id="web-outdated-components">
+<div class="tags"><span class="pill pill--risk">잠재적 위험</span><span>심각도: <strong>중간</strong></span><span><span class="prio prio--P2">P2</span> 단기 조치</span></div>
+<h4>오래된 구성 요소</h4>
+<p class="lead">사이트가 공개하는 버전 번호로 볼 때 오래된 구성 요소가 사용되고 있는 것으로 보입니다: PHP 7.4.33, Bootstrap 3.3.7. 벤더가 버전을 바꾸지 않고 수정 사항을 백포트하는 경우도 있으므로 확인하시기 바랍니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>PHP 7.4.33 (x-powered-by header)</dt><dd><code>PHP 7.4: 보안 수정이 더 이상 제공되지 않음</code></dd></div><div><dt>Bootstrap 3.3.7 (asset URL)</dt><dd><code>Bootstrap 3 and earlier: 지원 종료</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>보안 수정이 더 이상 제공되지 않거나 공개적으로 알려진 취약점이 있는 소프트웨어는 웹사이트가 침해되는 가장 흔한 경로입니다.</p><h5>권장 조치</h5><p>해당 구성 요소를 지원되는 버전으로 업데이트하시기 바랍니다. 플랫폼 벤더가 수정 사항을 백포트하여 소프트웨어를 유지 관리하고 있다면, 벤더에 이를 확인하고 버전 번호를 숨기는 방안을 검토하시기 바랍니다.</p></div>
+</div>
+<p class="refs">참고 자료: <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" rel="noopener noreferrer">OWASP Top 10 (2021) A06: Vulnerable and Outdated Components</a> · <a href="https://endoflife.date/" rel="noopener noreferrer">endoflife.date</a> · <a href="https://www.php.net/supported-versions.php" rel="noopener noreferrer">PHP: Supported Versions</a> · <a href="https://github.com/twbs/release" rel="noopener noreferrer">Bootstrap release and support status</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-sri">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>하위 리소스 무결성(SRI)</h4>
+<p class="lead">공개 CDN에서 불러오는 리소스 2개 중 2개에 integrity 속성이 없습니다.</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>integrity 속성 없음</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js</code></dd></div><div><dt>integrity 속성 없음</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>integrity 속성을 지정하면, 공개 CDN에서 불러온 파일이 사이트가 의도한 파일과 정확히 일치하는지 브라우저가 검증하므로 변조된 사본이 실행되지 않습니다.</p><h5>권장 조치</h5><p>공개 CDN에서 버전이 고정된 파일을 불러오는 &lt;script&gt; 및 &lt;link&gt; 태그에 integrity 속성과 crossorigin 속성을 추가하거나, 해당 파일을 직접 호스팅하시기 바랍니다.</p></div>
+</div>
+<p class="refs">참고 자료: <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" rel="noopener noreferrer">MDN: Subresource Integrity</a> · <a href="https://www.w3.org/TR/SRI/" rel="noopener noreferrer">W3C: Subresource Integrity</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-version-disclosure">
+<div class="tags"><span class="pill pill--recommendation">권고 사항</span><span>심각도: <strong>낮음</strong></span><span><span class="prio prio--P3">P3</span> 여유 시 조치</span></div>
+<h4>소프트웨어 버전 노출</h4>
+<p class="lead">사이트가 소프트웨어 버전을 노출하고 있습니다: PHP 7.4.33, WordPress 6.4.3</p>
+<div class="cols">
+<div><h5>확인된 내용</h5><dl class="evidence"><div><dt>x-powered-by header</dt><dd><code>PHP/7.4.33</code></dd></div><div><dt>meta generator</dt><dd><code>WordPress 6.4.3</code></dd></div></dl>
+       <p class="when">확인 일시: 2026년 12월 8일 01:30 UTC</p></div>
+<div><h5>중요한 이유</h5><p>정확한 버전 번호가 노출되면 공격자가 알려진 취약점 목록과 사이트를 자동으로 대조할 수 있습니다. 버전을 숨긴다고 문제가 해결되는 것은 아니지만, 공격 대상을 손쉽게 선별하는 수단 하나를 없앨 수 있습니다.</p><h5>권장 조치</h5><p>서버와 애플리케이션이 헤더와 페이지 마크업에 버전 번호를 표시하지 않도록 설정하시기 바랍니다.</p><p class="small muted eg">설정 예시(WordPress)</p><pre><code>// functions.php: remove the generator meta tag
+remove_action(&#39;wp_head&#39;, &#39;wp_generator&#39;);</code></pre><p class="small muted eg">설정 예시(PHP)</p><pre><code>; php.ini
+expose_php = Off</code></pre><p class="small muted eg">설정 예시(Apache)</p><pre><code>ServerTokens Prod
+ServerSignature Off</code></pre></div>
+</div>
+<p class="refs">참고 자료: <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server" rel="noopener noreferrer">OWASP WSTG: Fingerprint Web Server</a></p>
+</article></section>
+<section id="informational"><h2>참고 정보</h2><div class="wide"><table><thead><tr><th style="width:34%">점검 항목</th><th>결과</th></tr></thead><tbody><tr><td class="item-title">Referrer-Policy</td><td>Referrer-Policy가 설정되어 있지 않습니다. 이 경우 최신 브라우저는 안전한 기본값(strict-origin-when-cross-origin)을 적용하며, 명시적으로 설정하면 동작이 일관되게 유지됩니다.</td></tr><tr><td class="item-title">교차 출처 격리 헤더</td><td>Cross-Origin-Opener-Policy가 설정되어 있지 않습니다. 이는 선택적인 보안 강화 조치입니다.</td></tr><tr><td class="item-title">security.txt 연락처 파일</td><td>security.txt 파일이 게시되어 있지 않습니다. 필수는 아니지만 게시를 권장합니다.</td></tr><tr><td class="item-title">메일 서버(MX)</td><td>example.co.jp 도메인은 Google Workspace 서비스를 통해 메일을 수신합니다.</td></tr><tr><td class="item-title">메일 TLS 보고(TLS-RPT)</td><td>TLS 보고서 수신 주소가 게시되어 있지 않습니다. MTA-STS를 도입한 이후에 유용해집니다.</td></tr><tr><td class="item-title">식별된 기술</td><td>공개적으로 확인되는 단서에 따르면 다음 기술이 사용되는 것으로 보입니다: Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3</td></tr><tr><td class="item-title">서드파티 스크립트</td><td>페이지가 서드파티 호스트 2곳에서 스크립트를 불러오고 있습니다.</td></tr></tbody></table></div></section>
+<section id="passed"><h2>통과한 점검 항목</h2><div class="wide"><table><thead><tr><th style="width:34%">점검 항목</th><th>결과</th></tr></thead><tbody><tr><td class="item-title">HTTPS 지원 여부</td><td>사이트가 HTTPS 연결을 허용합니다(TLSv1.3).</td></tr><tr><td class="item-title">인증서 신뢰성</td><td>인증서 체인이 공개적으로 신뢰받는 루트 인증서까지 이어집니다(발급자: Let&#39;s Encrypt).</td></tr><tr><td class="item-title">인증서 유효 기간</td><td>인증서는 2027년 2월 16일까지 유효합니다(69일 남음).</td></tr><tr><td class="item-title">인증서와 호스트 이름의 일치 여부</td><td>인증서에 요청한 호스트 이름이 포함되어 있습니다.</td></tr><tr><td class="item-title">인증서 키 강도</td><td>인증서가 EC 256비트 키를 사용합니다.</td></tr><tr><td class="item-title">현행 TLS 버전(1.2/1.3)</td><td>TLS 1.3을 지원합니다.</td></tr><tr><td class="item-title">HTTP에서 HTTPS로의 리디렉션</td><td>일반 HTTP 요청이 HTTPS로 리디렉션됩니다.</td></tr><tr><td class="item-title">혼합 콘텐츠</td><td>페이지가 일반 HTTP로 불러오는 리소스가 없습니다.</td></tr><tr><td class="item-title">클릭재킹 방지</td><td>다른 사이트의 프레임 삽입이 제한되어 있습니다(X-Frame-Options).</td></tr><tr><td class="item-title">교차 출처 리소스 공유(CORS)</td><td>사이트가 다른 출처에 응답 접근 권한을 부여하지 않습니다.</td></tr><tr><td class="item-title">쿠키 HttpOnly 속성</td><td>세션 쿠키에 HttpOnly 속성이 있습니다: PHPSESSID</td></tr><tr><td class="item-title">SPF(발송 허용 서버)</td><td>SPF 레코드가 게시되어 있으며, 그 밖의 발신자를 의심스러운 것으로 표시하도록 설정되어 있습니다(~all).</td></tr><tr><td class="item-title">네임서버 이중화 및 일관성</td><td>네임서버 2대가 모두 일관되게 응답합니다.</td></tr><tr><td class="item-title">도메인 등록 기간</td><td>example.co.jp 도메인의 등록 기간은 2028년 3월 31일까지입니다(478일 남음).</td></tr><tr><td class="item-title">도메인 기관 이전 잠금</td><td>example.co.jp 도메인에 이전 잠금이 설정되어 있습니다.</td></tr><tr><td class="item-title">페이지 소스 내 인증 정보</td><td>가져온 페이지에서 알려진 인증 정보 패턴은 발견되지 않았습니다.</td></tr><tr><td class="item-title">오류 및 디버그 출력</td><td>가져온 페이지에서 오류 메시지나 디버그 출력은 발견되지 않았습니다.</td></tr></tbody></table></div></section>
+<section id="not-applicable"><h2>해당 없는 항목</h2><div class="wide"><table><thead><tr><th style="width:34%">점검 항목</th><th>결과</th></tr></thead><tbody><tr><td class="item-title">대상이 없는 DNS 별칭(CNAME)</td><td>이 호스트는 DNS 별칭이 아닙니다.</td></tr></tbody></table></div></section>
+<section id="scope">
+<h2>점검 범위와 한계</h2>
+<p>본 보고서는 공용 인터넷에서 확인할 수 있는 범위에서 웹사이트의 보안 관련 설정 현황을 기술한 것입니다. DNS 레코드를 조회하고, TLS 핸드셰이크를 수행하고, 소수의 일반적인 웹 요청을 보내는 방식으로 작성되었습니다. 로그인은 시도하지 않았고, 취약점을 악용하지 않았으며, 웹사이트의 어떤 내용도 변경하지 않았습니다.</p>
+<ul class="limits"><li>본 점검은 모의해킹이나 취약점 진단이 아닙니다. SQL 인젝션, 취약한 접근 통제, 비즈니스 로직 오류와 같은 애플리케이션 결함은 점검 범위에 포함되지 않습니다.</li><li>위 주소(리디렉션 후)의 페이지만 확인하였으며, 사이트 전체를 확인한 것은 아닙니다.</li><li>결과는 점검 시점과 점검을 실행한 네트워크 위치를 기준으로 합니다. 콘텐츠 전송 네트워크(CDN)와 방화벽은 다른 위치에서는 다르게 응답할 수 있습니다.</li><li>소프트웨어 버전은 사이트가 스스로 공개하는 정보에서 읽은 것입니다. 벤더가 버전 번호를 바꾸지 않고 보안 문제를 수정하는 경우가 있으므로, 버전에 근거한 발견 사항은 확인이 필요한 &quot;잠재적 위험&quot;으로 분류합니다.</li><li>발견 사항이 없다는 결과가 웹사이트가 안전하다는 뜻은 아닙니다. 점검한 항목 중에서는 문제가 발견되지 않았다는 뜻입니다.</li></ul>
+
+<h3>결과 분류</h3>
+<dl class="legend"><dt><span class="pill pill--issue">확인된 문제</span></dt><dd>직접적인 근거로 확인된 설정 오류입니다.</dd><dt><span class="pill pill--risk">잠재적 위험</span></dt><dd>문제가 있을 가능성을 시사하는 근거가 있으나, 외부에서는 확정할 수 없는 사항입니다.</dd><dt><span class="pill pill--recommendation">권고 사항</span></dt><dd>도입할 만한 보안 강화 조치입니다. 적용되어 있지 않다는 것 자체가 취약점은 아닙니다.</dd><dt><span class="pill pill--unverified">확인 불가</span></dt><dd>점검에서 결론을 내릴 수 없었던 항목입니다(예: 필요한 데이터를 얻을 수 없었던 경우).</dd><dt><span class="pill pill--info">참고 정보</span></dt><dd>중립적인 관찰 결과로, 참고를 위해 기재합니다.</dd><dt><span class="pill pill--pass">통과</span></dt><dd>점검 결과 적절하게 설정된 것으로 확인되었습니다.</dd><dt><span class="pill pill--not_applicable">해당 없음</span></dt><dd>이 웹사이트에는 해당하지 않는 점검 항목입니다.</dd></dl>
+<h3>우선순위</h3>
+<dl class="legend"><dt><span class="prio prio--P1">P1</span> 즉시 조치</dt><dd>방문자 또는 사업이 현재 위험에 노출되어 있습니다. 가능한 한 빨리 조치하시기 바랍니다.</dd><dt><span class="prio prio--P2">P2</span> 단기 조치</dt><dd>앞으로 몇 주 이내에 조치하도록 일정을 잡으시기 바랍니다.</dd><dt><span class="prio prio--P3">P3</span> 여유 시 조치</dt><dd>다음 유지보수 시 개선하시기 바랍니다.</dd></dl>
+</section>
+<footer><p>본 보고서는 정보 제공을 목적으로 합니다. 외부에서 확인할 수 있는 공개 설정만을 근거로 하며, 웹사이트의 보안을 보장하지 않습니다.</p><p>근거로 제시된 값은 점검 대상 사이트와 공개 레지스트리에서 그대로 인용한 것입니다.</p><p>생성 도구: web-security-audit 0.1.0</p></footer>
+</div>
+</body>
+</html>

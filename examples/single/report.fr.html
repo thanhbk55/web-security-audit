@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<meta name="generator" content="web-security-audit">
+<title>Rapport sur la configuration de sécurité du site web : www.example.co.jp</title>
+<style>
+:root{--ink:#17212f;--muted:#5a6575;--line:#dde3ea;--soft:#f4f6f9;--paper:#fff;--accent:#1d4f7c;
+--issue:#b42318;--issue-bg:#fef3f2;--risk:#b54708;--risk-bg:#fff4e8;--rec:#1a5fb4;--rec-bg:#eef5ff;
+--pass:#0b6b43;--pass-bg:#eaf7f0;--unv:#4b5565;--unv-bg:#f1f3f6;--info:#3f4a8a;--info-bg:#f0f2fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html:lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,system-ui,sans-serif;line-height:1.8}
+html:lang(ko) body{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;word-break:keep-all}
+html:lang(zh) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;line-height:1.75}
+.page{max-width:980px;margin:0 auto;background:var(--paper);padding:0 56px 48px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.cover{border-top:6px solid var(--accent);padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-height:36px;margin-bottom:28px;font-weight:650;font-size:16px;color:var(--ink)}
+.brand img{max-height:44px;max-width:200px}
+.doc-type{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+html:lang(ja) .doc-type,html:lang(ko) .doc-type,html:lang(zh) .doc-type{letter-spacing:.06em}
+h1{margin:0;font-size:32px;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+.site-label{margin:6px 0 0;color:var(--muted);font-size:16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin:26px 0 0;padding:0}
+.meta div{min-width:0}
+.meta dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.meta dd{margin:2px 0 0;overflow-wrap:anywhere}
+section{padding-top:34px}
+h2{margin:0 0 16px;font-size:20px;line-height:1.3;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h3{margin:30px 0 4px;font-size:16.5px}
+h4{margin:0;font-size:15.5px;line-height:1.4}
+h5{margin:14px 0 4px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+a{color:var(--accent)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+code{overflow-wrap:anywhere}
+pre{margin:8px 0 0;padding:12px 14px;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.verdict{border-left:5px solid var(--unv);background:var(--unv-bg);padding:16px 20px;border-radius:0 8px 8px 0;margin-bottom:16px}
+.verdict-title{margin:0 0 2px;font-size:19px;font-weight:700}
+.verdict p:last-child{margin:0}
+.verdict--action_required{border-color:var(--issue);background:var(--issue-bg)}.verdict--action_required .verdict-title{color:var(--issue)}
+.verdict--attention_recommended{border-color:var(--risk);background:var(--risk-bg)}.verdict--attention_recommended .verdict-title{color:var(--risk)}
+.verdict--minor_improvements{border-color:var(--rec);background:var(--rec-bg)}.verdict--minor_improvements .verdict-title{color:var(--rec)}
+.verdict--no_issues_found{border-color:var(--pass);background:var(--pass-bg)}.verdict--no_issues_found .verdict-title{color:var(--pass)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none;margin:18px 0 6px;padding:0}
+.tile{border:1px solid var(--line);border-top:4px solid var(--unv);border-radius:8px;padding:12px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile--issue{border-top-color:var(--issue)}.tile--issue b{color:var(--issue)}
+.tile--risk{border-top-color:var(--risk)}.tile--risk b{color:var(--risk)}
+.tile--recommendation{border-top-color:var(--rec)}.tile--recommendation b{color:var(--rec)}
+.tile--pass{border-top-color:var(--pass)}.tile--pass b{color:var(--pass)}
+.tile.is-zero b{color:var(--muted)}
+.notice{margin:12px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:13.5px}
+.notes{margin-top:18px;padding:16px 20px;border:1px solid var(--line);border-radius:8px}
+.notes h3{margin:0 0 8px}.notes ul{margin:0 0 10px;padding-left:20px}
+.wide{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.nowrap,td.key{white-space:nowrap}
+.item-title{font-weight:650}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:650;line-height:1.7;white-space:nowrap;border:1px solid transparent}
+.pill--issue{color:var(--issue);background:var(--issue-bg);border-color:#f5c6c0}
+.pill--risk{color:var(--risk);background:var(--risk-bg);border-color:#f6d3a8}
+.pill--recommendation{color:var(--rec);background:var(--rec-bg);border-color:#c3dafb}
+.pill--pass{color:var(--pass);background:var(--pass-bg);border-color:#b9e3cd}
+.pill--unverified,.pill--not_applicable{color:var(--unv);background:var(--unv-bg);border-color:#d5dae2}
+.pill--info{color:var(--info);background:var(--info-bg);border-color:#cfd5f2}
+.prio{display:inline-block;min-width:30px;text-align:center;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:700;color:#fff;background:var(--unv)}
+.prio--P1{background:var(--issue)}.prio--P2{background:var(--risk)}.prio--P3{background:#5d6b7e}
+.cat-desc{margin:0 0 14px;color:var(--muted);font-size:14px}
+.finding{border:1px solid var(--line);border-left:5px solid var(--unv);border-radius:0 8px 8px 0;padding:16px 20px;margin:0 0 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.finding--issue{border-left-color:var(--issue)}.finding--risk{border-left-color:var(--risk)}.finding--recommendation{border-left-color:var(--rec)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.lead{margin:6px 0 4px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.cols>div{min-width:0}
+.evidence{margin:0;display:grid;grid-template-columns:1fr;gap:6px}
+.evidence dt{font-size:12.5px;color:var(--muted)}
+.evidence dd{margin:0}
+.evidence code{display:block;background:#f6f8fa;border:1px solid var(--line);border-radius:5px;padding:5px 8px}
+.when{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.eg{margin:10px 0 0}
+.refs{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+.delta{list-style:none;margin:0 0 14px;padding:0}
+.delta li{padding:8px 0;border-bottom:1px solid var(--line)}
+.delta-head{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:650}
+.mark{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;color:#fff;font-size:13px;font-weight:700;background:var(--unv)}
+.mark--resolved{background:var(--pass)}.mark--new{background:var(--issue)}.mark--changed{background:var(--risk)}
+.pill--new{color:var(--issue);background:#fff;border-color:var(--issue)}
+.finding.keep{break-inside:avoid;padding:12px 18px;margin-bottom:10px}.finding.keep .cols p{margin-bottom:0}.finding.keep h5{margin-top:8px}
+.box{display:inline-block;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-right:10px;vertical-align:-2px;background:#fff}
+.tags code{margin-left:auto;color:var(--muted)}
+.signoff{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0 0;break-inside:avoid}
+.signoff dt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.signoff dd{margin:0;height:24px;border-bottom:1px solid var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:14px 0 4px;padding:0}
+.tally b{margin-left:4px;font-variant-numeric:tabular-nums}
+h2 .prio{vertical-align:3px;margin-right:4px}
+h2 .count{color:var(--muted);font-weight:400}
+.brieflist{list-style:none;margin:0;padding:0}
+.brieflist li{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:4px 20px;padding:7px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.t-executive td{padding-top:7px;padding-bottom:7px}
+.t-executive .delta li{padding:5px 0}
+.pointer{margin:14px 0 0;color:var(--muted);font-size:13.5px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:13.5px}
+.legend dd{margin:0}
+.limits{margin:0;padding-left:20px}
+.limits li{margin-bottom:6px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 4px}
+@media screen and (max-width:760px){.brieflist li{grid-template-columns:1fr}.signoff{grid-template-columns:1fr}.page{padding:0 20px 32px}.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}h1{font-size:26px}
+ .wide{-webkit-overflow-scrolling:touch}.wide.scroll table{min-width:660px}}
+@page{size:A4;margin:14mm 13mm}
+@media print{body{background:#fff;font-size:9.5pt;line-height:1.5}html:lang(ja) body,html:lang(ko) body,html:lang(zh) body{line-height:1.65}.page{max-width:none;padding:0;box-shadow:none}
+ h1{font-size:24pt}h2{font-size:14pt;margin-bottom:10px}.finding{padding:10px 14px;margin-bottom:9px}.lead{font-size:10pt}pre,code{font-size:8pt}.cover{padding:22px 0 18px}.brand{margin-bottom:18px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wide{overflow:visible}table{font-size:9.5pt}h2,h3,h4,h5{break-after:avoid}tr,.verdict,.tile{break-inside:avoid}section{padding-top:16px}a{color:inherit;text-decoration:none}
+ .finding{break-inside:auto}.finding .tags,.finding h4,.finding .lead,.finding h5,.eg{break-after:avoid}pre,.evidence div,.refs,.when{break-inside:avoid}}
+:root{--accent:#1d4f7c}</style>
+</head>
+<body class="t-full">
+<div class="page">
+<header class="cover">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlNhbXBsZSBsb2dvIj4KICA8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbD0iIzFkNGY3YyIvPgogIDxwYXRoIGQ9Ik0xMiAyMy41bDcgNyAxMy0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt=""><span>Studio Web Exemple SARL</span></div>
+<p class="doc-type">Rapport sur la configuration de sécurité du site web</p>
+<h1>www.example.co.jp</h1>
+<p class="site-label">Site institutionnel</p>
+<dl class="meta"><div><dt>Site web</dt><dd><code>https://www.example.co.jp/</code></dd></div><div><dt>Date du contrôle</dt><dd>08/12/2026 01:30 UTC</dd></div><div><dt>Établi pour</dt><dd>Négoce Exemple SA</dd></div><div><dt>Établi par</dt><dd>Studio Web Exemple SARL</dd></div><div><dt>Technologies détectées</dt><dd>Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3</dd></div></dl>
+</header>
+<section id="summary">
+<h2>Synthèse</h2>
+<div class="verdict verdict--attention_recommended"><p class="verdict-title">Améliorations recommandées</p><p>Aucun problème urgent n’a été relevé, mais l’amélioration de certains points devrait être planifiée.</p></div>
+<p>Nombre de contrôles effectués sur www.example.co.jp : 41. Problèmes confirmés : 2. Risques potentiels : 1. Recommandations : 13. Points conformes : 17. Vérifications impossibles : 0.</p>
+<ul class="tiles"><li class="tile tile--issue"><b>2</b><span>Problème confirmé</span></li><li class="tile tile--risk"><b>1</b><span>Risque potentiel</span></li><li class="tile tile--recommendation"><b>13</b><span>Recommandation</span></li><li class="tile tile--pass"><b>17</b><span>Conforme</span></li><li class="tile tile--unverified is-zero"><b>0</b><span>Vérification impossible</span></li></ul>
+
+<div class="notes"><h3>Commentaires de l’analyste</h3><p>Le site s’est amélioré depuis le mois dernier : HTTP redirige désormais vers HTTPS et la réception des rapports DMARC est en place.</p>
+<ul><li><strong>Prochaine étape :</strong> ajouter l’attribut <code>Secure</code> au cookie de session et activer HSTS lors de la même fenêtre de maintenance, les deux reposant sur la configuration tout HTTPS désormais opérationnelle.</li><li><strong>PHP 7.4</strong> est le point à planifier : cette version ne reçoit plus de correctifs de sécurité depuis novembre 2022. Veuillez vérifier auprès de l’hébergeur si la plateforme applique elle-même les correctifs, et planifier la mise à niveau vers une version prise en charge.</li></ul></div>
+</section>
+<section id="actions">
+<h2>Actions recommandées, par ordre de priorité</h2>
+<div class="wide scroll"><table><thead><tr><th style="width:15%">Priorité</th><th>Contrôle</th><th style="width:16%">Thème</th><th style="width:20%">Classification</th></tr></thead><tbody><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">À planifier prochainement</span></td>
+<td><span class="item-title">Attribut Secure des cookies</span><br><span class="small">Un ou plusieurs cookies qui semblent porter une session sont dépourvus de l’attribut Secure : PHPSESSID.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--issue">Problème confirmé</span><br><span class="small muted">Gravité : Moyenne</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">À planifier prochainement</span></td>
+<td><span class="item-title">Composants obsolètes</span><br><span class="small">Les numéros de version annoncés par le site indiquent un ou plusieurs composants obsolètes : PHP 7.4.33, Bootstrap 3.3.7. Les éditeurs rétroportent parfois des correctifs sans changer le numéro de version ; ce point est donc à confirmer.</span></td>
+<td class="small">Logiciels et contenu du site web</td><td><span class="pill pill--risk">Risque potentiel</span><br><span class="small muted">Gravité : Moyenne</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">À planifier prochainement</span></td>
+<td><span class="item-title">DMARC (traitement des e-mails falsifiés)</span><br><span class="small">DMARC est en mode surveillance (p=none) : les e-mails falsifiés sont signalés, mais restent distribués.</span></td>
+<td class="small">Protection contre l’usurpation d’adresse e-mail</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Moyenne</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">À planifier prochainement</span></td>
+<td><span class="item-title">Politique de sécurité du contenu (CSP)</span><br><span class="small">Le site n’envoie pas de politique Content-Security-Policy.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Moyenne</span></td></tr><tr><td class="nowrap"><span class="prio prio--P2">P2</span> <span class="small">À planifier prochainement</span></td>
+<td><span class="item-title">HTTP Strict Transport Security (HSTS)</span><br><span class="small">Le site n’envoie pas d’en-tête Strict-Transport-Security.</span></td>
+<td class="small">HTTPS et certificat</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Moyenne</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">Versions obsolètes de TLS (1.0 / 1.1)</span><br><span class="small">Le serveur accepte encore les versions suivantes : TLS 1.0, TLS 1.1.</span></td>
+<td class="small">HTTPS et certificat</td><td><span class="pill pill--issue">Problème confirmé</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">Attribut SameSite des cookies</span><br><span class="small">Un ou plusieurs cookies qui semblent porter une session ne déclarent pas SameSite : PHPSESSID.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">CAA (autorités de certification autorisées)</span><br><span class="small">Le domaine example.co.jp n’a pas d’enregistrement CAA ; n’importe quelle autorité de certification peut donc émettre des certificats pour ce domaine.</span></td>
+<td class="small">DNS et nom de domaine</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">DNSSEC</span><br><span class="small">Le domaine example.co.jp n’est pas signé avec DNSSEC.</span></td>
+<td class="small">DNS et nom de domaine</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">DKIM (signature des messages)</span><br><span class="small">Une clé DKIM de 1024 bits est publiée ; la recommandation actuelle est de 2048 bits.</span></td>
+<td class="small">Protection contre l’usurpation d’adresse e-mail</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">MTA-STS (acheminement chiffré des e-mails)</span><br><span class="small">Le domaine example.co.jp reçoit des e-mails, mais ne publie aucune politique MTA-STS.</span></td>
+<td class="small">Protection contre l’usurpation d’adresse e-mail</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">En-têtes de sécurité obsolètes</span><br><span class="small">Le site envoie un ou plusieurs en-têtes obsolètes : X-XSS-Protection.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">Permissions-Policy</span><br><span class="small">Aucun en-tête Permissions-Policy n’est défini, et la page charge des scripts depuis 2 hôte(s) tiers.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">X-Content-Type-Options</span><br><span class="small">Le site n’envoie pas d’en-tête X-Content-Type-Options.</span></td>
+<td class="small">Protections côté navigateur</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">Intégrité des sous-ressources (SRI)</span><br><span class="small">Ressources chargées depuis des CDN publics sans attribut integrity : 2 sur 2.</span></td>
+<td class="small">Logiciels et contenu du site web</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr><tr><td class="nowrap"><span class="prio prio--P3">P3</span> <span class="small">À traiter à l’occasion</span></td>
+<td><span class="item-title">Divulgation des versions logicielles</span><br><span class="small">Le site divulgue des versions logicielles : PHP 7.4.33, WordPress 6.4.3.</span></td>
+<td class="small">Logiciels et contenu du site web</td><td><span class="pill pill--recommendation">Recommandation</span><br><span class="small muted">Gravité : Faible</span></td></tr></tbody></table></div>
+</section>
+<section id="changes">
+<h2>Changements depuis le contrôle précédent</h2>
+<p class="muted">Comparaison avec le contrôle du 10/11/2026.</p>
+
+<div class="delta-head"><span class="mark mark--resolved">✓</span>Résolu (2)</div><ul class="delta"><li><span class="item-title">Période de validité du certificat</span><br><span class="muted">Le certificat est valide jusqu’au 16/02/2027, soit encore 69 jour(s).</span></li><li><span class="item-title">Redirection de HTTP vers HTTPS</span><br><span class="muted">Les requêtes en HTTP non chiffré sont redirigées vers HTTPS.</span></li></ul>
+<div class="delta-head"><span class="mark mark--new">!</span>Nouveau (1)</div><ul class="delta"><li><span class="item-title">Intégrité des sous-ressources (SRI)</span><br><span class="pill pill--recommendation">Recommandation</span> Ressources chargées depuis des CDN publics sans attribut integrity : 2 sur 2.</li></ul>
+<div class="delta-head"><span class="mark mark--changed">↕</span>Modifié (1)</div><ul class="delta"><li><span class="item-title">DMARC (traitement des e-mails falsifiés)</span><br><span class="muted">Risque potentiel (Moyenne) → </span><span class="pill pill--recommendation">Recommandation</span> DMARC est en mode surveillance (p=none) : les e-mails falsifiés sont signalés, mais restent distribués.</li></ul>
+
+<h3>Changements de configuration observés</h3><div class="wide scroll"><table><thead><tr><th style="width:24%"></th><th>Avant</th><th>Maintenant</th></tr></thead><tbody><tr><td class="key"><code>email.dmarc</code></td><td>–</td><td><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></td></tr><tr><td class="key"><code>web.third-party-script-hosts</code></td><td><code>www.googletagmanager.com</code></td><td><code>maxcdn.bootstrapcdn.com, www.googletagmanager.com</code></td></tr></tbody></table></div>
+</section>
+<section id="areas">
+<h2>Résultats par thème</h2>
+<div class="wide scroll"><table><thead><tr><th>Thème</th><th class="num">Problème confirmé</th><th class="num">Risque potentiel</th><th class="num">Recommandation</th><th class="num">Conforme</th><th class="num">Vérification impossible</th></tr></thead><tbody><tr><td><span class="item-title">HTTPS et certificat</span><br><span class="small muted">Indique si les visiteurs accèdent au site par une connexion chiffrée et correctement authentifiée par un certificat.</span></td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">8</td><td class="num">0</td></tr><tr><td><span class="item-title">Protections côté navigateur</span><br><span class="small muted">En-têtes de réponse et paramètres de cookies qui indiquent aux navigateurs comment protéger les visiteurs.</span></td><td class="num">1</td><td class="num">0</td><td class="num">5</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">Protection contre l’usurpation d’adresse e-mail</span><br><span class="small muted">Enregistrements DNS qui empêchent des tiers d’envoyer des e-mails au nom du domaine.</span></td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr><tr><td><span class="item-title">DNS et nom de domaine</span><br><span class="small muted">État de l’enregistrement du nom de domaine et de sa configuration DNS.</span></td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">0</td></tr><tr><td><span class="item-title">Logiciels et contenu du site web</span><br><span class="small muted">Ce que le site révèle sur ses logiciels, et le code tiers qu’il charge.</span></td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr></tbody></table></div>
+</section>
+<section id="details"><h2>Constats détaillés</h2><h3>HTTPS et certificat</h3><p class="cat-desc">Indique si les visiteurs accèdent au site par une connexion chiffrée et correctement authentifiée par un certificat.</p><article class="finding finding--recommendation" id="https-hsts">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Moyenne</strong></span><span><span class="prio prio--P2">P2</span> À planifier prochainement</span></div>
+<h4>HTTP Strict Transport Security (HSTS)</h4>
+<p class="lead">Le site n’envoie pas d’en-tête Strict-Transport-Security.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Réponse de https://www.example.co.jp/</dt><dd><code>aucun en-tête Strict-Transport-Security</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>HSTS indique aux navigateurs de toujours utiliser HTTPS pour le site. Sans cela, un attaquant présent sur le même réseau peut intercepter la première requête, non chiffrée, d’un visiteur et le maintenir sur une fausse version HTTP du site.</p><h5>Action recommandée</h5><p>Envoyer l’en-tête Strict-Transport-Security dans toutes les réponses HTTPS, en commençant par une valeur max-age courte, puis en la portant à au moins six mois (un an est courant) une fois que tout fonctionne en HTTPS. N’ajouter includeSubDomains que lorsque tous les sous-domaines prennent en charge HTTPS.</p><p class="small muted eg">Exemple pour Apache</p><pre><code>Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc6797" rel="noopener noreferrer">RFC 6797: HTTP Strict Transport Security (HSTS)</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" rel="noopener noreferrer">MDN: Strict-Transport-Security</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://hstspreload.org/" rel="noopener noreferrer">HSTS Preload List submission requirements</a></p>
+</article>
+<article class="finding finding--issue" id="tls-legacy-versions">
+<div class="tags"><span class="pill pill--issue">Problème confirmé</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>Versions obsolètes de TLS (1.0 / 1.1)</h4>
+<p class="lead">Le serveur accepte encore les versions suivantes : TLS 1.0, TLS 1.1.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>TLS 1.0</dt><dd><code>pris en charge</code></dd></div><div><dt>TLS 1.1</dt><dd><code>pris en charge</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>TLS 1.0 et TLS 1.1 ont été officiellement déclarés obsolètes en 2021 et ne sont plus utilisés par les navigateurs actuels. Les laisser activés maintient disponibles des mécanismes cryptographiques dont la faiblesse est connue et contrevient à des référentiels de conformité tels que PCI DSS.</p><h5>Action recommandée</h5><p>Fixer la version minimale du protocole à TLS 1.2 sur le serveur web, le répartiteur de charge ou le CDN.</p><p class="small muted eg">Exemple pour Apache</p><pre><code>SSLProtocol -all +TLSv1.2 +TLSv1.3</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc8996" rel="noopener noreferrer">RFC 8996: Deprecating TLS 1.0 and TLS 1.1</a> · <a href="https://www.ipa.go.jp/security/crypto/guideline/ssl_crypt_config.html" rel="noopener noreferrer">IPA / CRYPTREC「TLS暗号設定ガイドライン」</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security" rel="noopener noreferrer">MDN: Transport Layer Security</a></p>
+</article>
+<h3>Protections côté navigateur</h3><p class="cat-desc">En-têtes de réponse et paramètres de cookies qui indiquent aux navigateurs comment protéger les visiteurs.</p><article class="finding finding--issue" id="cookies-secure">
+<div class="tags"><span class="pill pill--issue">Problème confirmé</span><span>Gravité : <strong>Moyenne</strong></span><span><span class="prio prio--P2">P2</span> À planifier prochainement</span></div>
+<h4>Attribut Secure des cookies</h4>
+<p class="lead">Un ou plusieurs cookies qui semblent porter une session sont dépourvus de l’attribut Secure : PHPSESSID.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>sans Secure; HttpOnly; sans SameSite</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Un cookie dépourvu de l’attribut Secure est également envoyé en HTTP non chiffré, où il peut être intercepté. Pour un cookie d’authentification, cela signifie la prise de contrôle du compte.</p><h5>Action recommandée</h5><p>Ajouter l’attribut Secure à tous les cookies, en commençant par les cookies de session et d’authentification.</p><p class="small muted eg">Exemple pour PHP</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">Exemple pour Apache</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" rel="noopener noreferrer">MDN: Set-Cookie</a> · <a href="https://www.ipa.go.jp/security/vuln/websecurity/about.html" rel="noopener noreferrer">IPA「安全なウェブサイトの作り方」</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Session Management</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-csp">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Moyenne</strong></span><span><span class="prio prio--P2">P2</span> À planifier prochainement</span></div>
+<h4>Politique de sécurité du contenu (CSP)</h4>
+<p class="lead">Le site n’envoie pas de politique Content-Security-Policy.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Réponse de https://www.example.co.jp/</dt><dd><code>aucun en-tête Content-Security-Policy</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Une politique de sécurité du contenu (Content Security Policy) limite les scripts et les ressources qu’une page est autorisée à charger. C’est la principale défense côté navigateur permettant de limiter les dégâts si un attaquant parvient à injecter un script dans la page (cross-site scripting, ou XSS).</p><h5>Action recommandée</h5><p>Définir une politique Content-Security-Policy qui n’autorise que les sources de scripts nécessaires au site. La déployer d’abord en mode Report-Only, analyser les rapports, puis l’appliquer en mode bloquant. Préférer les nonces ou les empreintes (hashes) à &#39;unsafe-inline&#39;.</p><p class="small muted eg">Exemple pour Apache</p><pre><code>Header always set Content-Security-Policy-Report-Only &quot;default-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; frame-ancestors &#39;self&#39;&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" rel="noopener noreferrer">MDN: Content Security Policy (CSP)</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Content Security Policy</a> · <a href="https://www.w3.org/TR/CSP3/" rel="noopener noreferrer">W3C: Content Security Policy Level 3</a></p>
+</article>
+<article class="finding finding--recommendation" id="cookies-samesite">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>Attribut SameSite des cookies</h4>
+<p class="lead">Un ou plusieurs cookies qui semblent porter une session ne déclarent pas SameSite : PHPSESSID.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Cookie PHPSESSID</dt><dd><code>sans Secure; HttpOnly; sans SameSite</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>SameSite empêche le navigateur de joindre un cookie aux requêtes déclenchées par d’autres sites web, ce qui bloque la falsification de requêtes intersites (CSRF). Les navigateurs n’appliquent pas tous la même valeur par défaut.</p><h5>Action recommandée</h5><p>Définir SameSite=Lax (ou Strict) sur les cookies de session. Réserver SameSite=None; Secure aux cookies qui doivent fonctionner dans un contexte intersite.</p><p class="small muted eg">Exemple pour PHP</p><pre><code>; php.ini
+session.cookie_secure = 1
+session.cookie_httponly = 1
+session.cookie_samesite = &quot;Lax&quot;</code></pre><p class="small muted eg">Exemple pour Apache</p><pre><code># when the application cannot be changed (mod_headers)
+Header always edit Set-Cookie ^(.*)$ &quot;$1; Secure; HttpOnly; SameSite=Lax&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value" rel="noopener noreferrer">MDN: Set-Cookie SameSite attribute</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" rel="noopener noreferrer">OWASP Cheat Sheet: Cross-Site Request Forgery Prevention</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-deprecated">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>En-têtes de sécurité obsolètes</h4>
+<p class="lead">Le site envoie un ou plusieurs en-têtes obsolètes : X-XSS-Protection.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>X-XSS-Protection</dt><dd><code>1; mode=block</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Certains en-têtes autrefois recommandés sont désormais ignorés par les navigateurs, voire susceptibles d’introduire des problèmes. Les conserver donne un faux sentiment de protection.</p><h5>Action recommandée</h5><p>Supprimer les en-têtes obsolètes. Remplacer X-XSS-Protection par une politique Content-Security-Policy, et Feature-Policy par Permissions-Policy.</p></div>
+</div>
+<p class="refs">Références : <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" rel="noopener noreferrer">MDN: X-XSS-Protection</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-permissions-policy">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>Permissions-Policy</h4>
+<p class="lead">Aucun en-tête Permissions-Policy n’est défini, et la page charge des scripts depuis 2 hôte(s) tiers.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Réponse de https://www.example.co.jp/</dt><dd><code>aucun en-tête Permissions-Policy</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Permissions-Policy désactive les fonctionnalités du navigateur que le site n’utilise pas (caméra, microphone, géolocalisation, entre autres), de sorte que le code tiers exécuté sur la page ne peut pas les demander.</p><h5>Action recommandée</h5><p>Envoyer un en-tête Permissions-Policy qui désactive les fonctionnalités inutilisées, par exemple « geolocation=(), camera=(), microphone=() ».</p><p class="small muted eg">Exemple pour Apache</p><pre><code>Header always set Permissions-Policy &quot;geolocation=(), camera=(), microphone=()&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy" rel="noopener noreferrer">MDN: Permissions-Policy</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<article class="finding finding--recommendation" id="headers-x-content-type-options">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>X-Content-Type-Options</h4>
+<p class="lead">Le site n’envoie pas d’en-tête X-Content-Type-Options.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Réponse de https://www.example.co.jp/</dt><dd><code>aucun en-tête X-Content-Type-Options</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Sans « nosniff », les navigateurs peuvent deviner le type d’un fichier à partir de son contenu, ce qui peut conduire à l’exécution, en tant que script, d’un fichier déposé sur le site ou fourni par un utilisateur.</p><h5>Action recommandée</h5><p>Envoyer « X-Content-Type-Options: nosniff » dans toutes les réponses.</p><p class="small muted eg">Exemple pour Apache</p><pre><code>Header always set X-Content-Type-Options &quot;nosniff&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" rel="noopener noreferrer">MDN: X-Content-Type-Options</a> · <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a></p>
+</article>
+<h3>Protection contre l’usurpation d’adresse e-mail</h3><p class="cat-desc">Enregistrements DNS qui empêchent des tiers d’envoyer des e-mails au nom du domaine.</p><article class="finding finding--recommendation" id="email-dmarc">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Moyenne</strong></span><span><span class="prio prio--P2">P2</span> À planifier prochainement</span></div>
+<h4>DMARC (traitement des e-mails falsifiés)</h4>
+<p class="lead">DMARC est en mode surveillance (p=none) : les e-mails falsifiés sont signalés, mais restent distribués.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>TXT _dmarc.example.co.jp</dt><dd><code>v=DMARC1; p=none; rua=mailto:dmarc-reports@example.co.jp</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>DMARC indique aux serveurs de messagerie destinataires comment traiter les messages qui usurpent le domaine dans l’adresse d’expéditeur (From), et transmet au propriétaire du domaine des rapports à ce sujet. Sans politique DMARC contraignante, n’importe qui peut envoyer des e-mails convaincants au nom de l’organisation. Les principaux fournisseurs de messagerie exigent DMARC de la part des expéditeurs d’envois en masse.</p><h5>Action recommandée</h5><p>Analyser les rapports DMARC jusqu’à ce que chaque source légitime d’e-mails soit validée par SPF ou DKIM, puis relever la politique à p=quarantine et, par la suite, à p=reject.</p><p class="small muted eg">Exemple pour DNS</p><pre><code>_dmarc.example.co.jp.  IN TXT  &quot;v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.co.jp&quot;</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc9989" rel="noopener noreferrer">RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a> · <a href="https://www.soumu.go.jp/menu_news/s-news/01kiban18_01000184.html" rel="noopener noreferrer">総務省・警察庁・経済産業省「フィッシング対策の強化について（DMARC導入の要請）」</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-dkim">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>DKIM (signature des messages)</h4>
+<p class="lead">Une clé DKIM de 1024 bits est publiée ; la recommandation actuelle est de 2048 bits.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>google._domainkey.example.co.jp</dt><dd><code>RSA 1024 bits</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>DKIM ajoute une signature cryptographique aux e-mails sortants, ce qui permet aux serveurs destinataires de vérifier qu’ils proviennent bien du domaine et n’ont pas été altérés. DMARC s’appuie sur ce mécanisme.</p><h5>Action recommandée</h5><p>Activer la signature DKIM dans chaque service qui envoie des e-mails pour le domaine et publier les clés publiques qu’il fournit. Utiliser des clés RSA de 2048 bits.</p></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc6376" rel="noopener noreferrer">RFC 6376: DomainKeys Identified Mail (DKIM) Signatures</a> · <a href="https://www.rfc-editor.org/rfc/rfc8301" rel="noopener noreferrer">RFC 8301: Cryptographic Algorithm and Key Usage Update to DKIM</a> · <a href="https://support.google.com/a/answer/81126" rel="noopener noreferrer">Google: Email sender guidelines</a></p>
+</article>
+<article class="finding finding--recommendation" id="email-mta-sts">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>MTA-STS (acheminement chiffré des e-mails)</h4>
+<p class="lead">Le domaine example.co.jp reçoit des e-mails, mais ne publie aucune politique MTA-STS.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>TXT _mta-sts.example.co.jp</dt><dd><code>aucun enregistrement</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>MTA-STS indique aux autres serveurs de messagerie de n’acheminer les e-mails vers le domaine que par une connexion chiffrée et vérifiée, ce qui empêche l’interception des e-mails entrants ou le repli forcé vers une connexion non chiffrée.</p><h5>Action recommandée</h5><p>Publier une politique MTA-STS (enregistrement TXT sous _mta-sts et fichier de politique à l’adresse https://mta-sts.&lt;domaine&gt;/.well-known/mta-sts.txt). Commencer en mode testing avec les rapports TLS, puis passer en mode enforce.</p><p class="small muted eg">Exemple pour DNS</p><pre><code>_mta-sts.example.co.jp.  IN TXT  &quot;v=STSv1; id=20260101000000&quot;
+
+# https://mta-sts.example.co.jp/.well-known/mta-sts.txt
+version: STSv1
+mode: testing
+mx: aspmx.l.google.com
+max_age: 86400</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc8461" rel="noopener noreferrer">RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)</a></p>
+</article>
+<h3>DNS et nom de domaine</h3><p class="cat-desc">État de l’enregistrement du nom de domaine et de sa configuration DNS.</p><article class="finding finding--recommendation" id="dns-caa">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>CAA (autorités de certification autorisées)</h4>
+<p class="lead">Le domaine example.co.jp n’a pas d’enregistrement CAA ; n’importe quelle autorité de certification peut donc émettre des certificats pour ce domaine.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>CAA www.example.co.jp … example.co.jp</dt><dd><code>aucun enregistrement CAA</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Un enregistrement CAA désigne les autorités de certification autorisées à émettre des certificats pour le domaine. Il réduit le risque qu’un certificat soit émis ailleurs, par erreur ou par fraude.</p><h5>Action recommandée</h5><p>Publier des enregistrements CAA désignant les autorités de certification utilisées. Avant d’ajouter l’enregistrement, vérifier à quelles autorités font appel l’hébergement, le CDN et les autres services utilisés.</p><p class="small muted eg">Exemple pour DNS</p><pre><code>example.co.jp.  IN CAA  0 issue &quot;letsencrypt.org&quot;
+example.co.jp.  IN CAA  0 iodef &quot;mailto:security@example.co.jp&quot;
+; letsencrypt.org matches the issuer of the current certificate (Let&#39;s Encrypt). Add every other CA your services use.</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc8659" rel="noopener noreferrer">RFC 8659: DNS Certification Authority Authorization (CAA) Resource Record</a> · <a href="https://github.com/cabforum/servercert/blob/main/docs/BR.md" rel="noopener noreferrer">CA/Browser Forum: Baseline Requirements for TLS Server Certificates</a></p>
+</article>
+<article class="finding finding--recommendation" id="dns-dnssec">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>DNSSEC</h4>
+<p class="lead">Le domaine example.co.jp n’est pas signé avec DNSSEC.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>DS example.co.jp</dt><dd><code>nodata</code></dd></div><div><dt>DNSKEY example.co.jp</dt><dd><code>nodata</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>DNSSEC signe les réponses DNS afin qu’elles ne puissent pas être falsifiées avant de parvenir au visiteur. Une configuration DNSSEC défectueuse est pire que l’absence de DNSSEC : les résolveurs validants refuseront purement et simplement de résoudre le domaine.</p><h5>Action recommandée</h5><p>Activer DNSSEC chez le fournisseur DNS et déclarer l’enregistrement DS auprès du bureau d’enregistrement du domaine. Si DNSSEC est défectueux, commencer par corriger ou supprimer l’enregistrement DS auprès du bureau d’enregistrement.</p></div>
+</div>
+<p class="refs">Références : <a href="https://www.rfc-editor.org/rfc/rfc9364" rel="noopener noreferrer">RFC 9364: DNS Security Extensions (DNSSEC)</a> · <a href="https://www.rfc-editor.org/rfc/rfc9905" rel="noopener noreferrer">RFC 9905: Deprecating the Use of SHA-1 in DNSSEC Signature Algorithms</a> · <a href="https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en" rel="noopener noreferrer">ICANN: DNSSEC – What Is It and Why Is It Important?</a> · <a href="https://jprs.jp/dnssec/" rel="noopener noreferrer">JPRS: DNSSEC 関連情報</a></p>
+</article>
+<h3>Logiciels et contenu du site web</h3><p class="cat-desc">Ce que le site révèle sur ses logiciels, et le code tiers qu’il charge.</p><article class="finding finding--risk" id="web-outdated-components">
+<div class="tags"><span class="pill pill--risk">Risque potentiel</span><span>Gravité : <strong>Moyenne</strong></span><span><span class="prio prio--P2">P2</span> À planifier prochainement</span></div>
+<h4>Composants obsolètes</h4>
+<p class="lead">Les numéros de version annoncés par le site indiquent un ou plusieurs composants obsolètes : PHP 7.4.33, Bootstrap 3.3.7. Les éditeurs rétroportent parfois des correctifs sans changer le numéro de version ; ce point est donc à confirmer.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>PHP 7.4.33 (x-powered-by header)</dt><dd><code>PHP 7.4 ne reçoit plus de correctifs de sécurité</code></dd></div><div><dt>Bootstrap 3.3.7 (asset URL)</dt><dd><code>Bootstrap 3 and earlier : en fin de vie</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Les logiciels qui ne reçoivent plus de correctifs de sécurité, ou qui présentent des vulnérabilités publiquement connues, constituent la voie de compromission la plus fréquente des sites web.</p><h5>Action recommandée</h5><p>Mettre à jour les composants indiqués vers une version prise en charge. Si l’éditeur de la plateforme maintient le logiciel au moyen de correctifs rétroportés, le faire confirmer par l’éditeur et envisager de masquer le numéro de version.</p></div>
+</div>
+<p class="refs">Références : <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" rel="noopener noreferrer">OWASP Top 10 (2021) A06: Vulnerable and Outdated Components</a> · <a href="https://endoflife.date/" rel="noopener noreferrer">endoflife.date</a> · <a href="https://www.php.net/supported-versions.php" rel="noopener noreferrer">PHP: Supported Versions</a> · <a href="https://github.com/twbs/release" rel="noopener noreferrer">Bootstrap release and support status</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-sri">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>Intégrité des sous-ressources (SRI)</h4>
+<p class="lead">Ressources chargées depuis des CDN publics sans attribut integrity : 2 sur 2.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>Sans attribut integrity</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js</code></dd></div><div><dt>Sans attribut integrity</dt><dd><code>https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Un attribut integrity permet au navigateur de vérifier qu’un fichier chargé depuis un CDN public est exactement celui prévu par le site, de sorte qu’une copie altérée n’est pas exécutée.</p><h5>Action recommandée</h5><p>Ajouter les attributs integrity et crossorigin aux balises &lt;script&gt; et &lt;link&gt; qui chargent des fichiers à version fixe depuis des CDN publics, ou héberger ces fichiers soi-même.</p></div>
+</div>
+<p class="refs">Références : <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" rel="noopener noreferrer">MDN: Subresource Integrity</a> · <a href="https://www.w3.org/TR/SRI/" rel="noopener noreferrer">W3C: Subresource Integrity</a></p>
+</article>
+<article class="finding finding--recommendation" id="web-version-disclosure">
+<div class="tags"><span class="pill pill--recommendation">Recommandation</span><span>Gravité : <strong>Faible</strong></span><span><span class="prio prio--P3">P3</span> À traiter à l’occasion</span></div>
+<h4>Divulgation des versions logicielles</h4>
+<p class="lead">Le site divulgue des versions logicielles : PHP 7.4.33, WordPress 6.4.3.</p>
+<div class="cols">
+<div><h5>Ce qui a été observé</h5><dl class="evidence"><div><dt>x-powered-by header</dt><dd><code>PHP/7.4.33</code></dd></div><div><dt>meta generator</dt><dd><code>WordPress 6.4.3</code></dd></div></dl>
+       <p class="when">Date d’observation : 08/12/2026 01:30 UTC</p></div>
+<div><h5>Pourquoi c’est important</h5><p>Des numéros de version exacts permettent aux attaquants de rapprocher automatiquement le site de listes de vulnérabilités connues. Les masquer ne corrige rien, mais prive les attaquants d’un critère de tri facile.</p><h5>Action recommandée</h5><p>Configurer le serveur et l’application pour qu’ils n’annoncent pas de numéros de version dans les en-têtes ni dans le code HTML des pages.</p><p class="small muted eg">Exemple pour WordPress</p><pre><code>// functions.php: remove the generator meta tag
+remove_action(&#39;wp_head&#39;, &#39;wp_generator&#39;);</code></pre><p class="small muted eg">Exemple pour PHP</p><pre><code>; php.ini
+expose_php = Off</code></pre><p class="small muted eg">Exemple pour Apache</p><pre><code>ServerTokens Prod
+ServerSignature Off</code></pre></div>
+</div>
+<p class="refs">Références : <a href="https://owasp.org/www-project-secure-headers/" rel="noopener noreferrer">OWASP Secure Headers Project</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server" rel="noopener noreferrer">OWASP WSTG: Fingerprint Web Server</a></p>
+</article></section>
+<section id="informational"><h2>Points d’information</h2><div class="wide"><table><thead><tr><th style="width:34%">Contrôle</th><th>Résultat</th></tr></thead><tbody><tr><td class="item-title">Referrer-Policy</td><td>Aucune politique Referrer-Policy n’est définie. Les navigateurs actuels appliquent alors une valeur par défaut sûre (strict-origin-when-cross-origin) ; la définir explicitement rend le comportement homogène.</td></tr><tr><td class="item-title">En-têtes d’isolation entre origines</td><td>L’en-tête Cross-Origin-Opener-Policy n’est pas défini. Il s’agit d’un durcissement facultatif.</td></tr><tr><td class="item-title">Fichier de contact security.txt</td><td>Aucun fichier security.txt n’est publié. Ce fichier est facultatif, mais recommandé.</td></tr><tr><td class="item-title">Serveurs de messagerie (MX)</td><td>Le domaine example.co.jp reçoit ses e-mails via Google Workspace.</td></tr><tr><td class="item-title">Rapports TLS pour la messagerie (TLS-RPT)</td><td>Aucune adresse de réception des rapports TLS n’est publiée. Elle devient utile une fois MTA-STS déployé.</td></tr><tr><td class="item-title">Technologies détectées</td><td>Des indices publiquement visibles indiquent les technologies suivantes : Apache HTTP Server, PHP 7.4.33, WordPress 6.4.3.</td></tr><tr><td class="item-title">Scripts tiers</td><td>La page charge des scripts depuis 2 hôte(s) tiers.</td></tr></tbody></table></div></section>
+<section id="passed"><h2>Points conformes</h2><div class="wide"><table><thead><tr><th style="width:34%">Contrôle</th><th>Résultat</th></tr></thead><tbody><tr><td class="item-title">Disponibilité de HTTPS</td><td>Le site accepte les connexions HTTPS (TLSv1.3).</td></tr><tr><td class="item-title">Chaîne de confiance du certificat</td><td>Le certificat remonte jusqu’à une racine publiquement reconnue (émis par Let&#39;s Encrypt).</td></tr><tr><td class="item-title">Période de validité du certificat</td><td>Le certificat est valide jusqu’au 16/02/2027, soit encore 69 jour(s).</td></tr><tr><td class="item-title">Correspondance entre le certificat et le nom d’hôte</td><td>Le certificat couvre le nom d’hôte demandé.</td></tr><tr><td class="item-title">Robustesse de la clé du certificat</td><td>Le certificat utilise une clé EC de 256 bits.</td></tr><tr><td class="item-title">Versions actuelles de TLS (1.2 / 1.3)</td><td>TLS 1.3 est pris en charge.</td></tr><tr><td class="item-title">Redirection de HTTP vers HTTPS</td><td>Les requêtes en HTTP non chiffré sont redirigées vers HTTPS.</td></tr><tr><td class="item-title">Contenu mixte</td><td>La page ne charge aucune ressource en HTTP non chiffré.</td></tr><tr><td class="item-title">Protection contre le détournement de clic (clickjacking)</td><td>L’intégration dans un cadre par d’autres sites est restreinte (X-Frame-Options).</td></tr><tr><td class="item-title">Partage de ressources entre origines (CORS)</td><td>Le site n’accorde pas aux autres origines l’accès à ses réponses.</td></tr><tr><td class="item-title">Attribut HttpOnly des cookies</td><td>Les cookies de session portent l’attribut HttpOnly : PHPSESSID.</td></tr><tr><td class="item-title">SPF (serveurs d’envoi autorisés)</td><td>Un enregistrement SPF est publié et marque les autres expéditeurs comme suspects (~all).</td></tr><tr><td class="item-title">Redondance et cohérence des serveurs de noms</td><td>Les 2 serveurs de noms répondent de manière cohérente.</td></tr><tr><td class="item-title">Période d’enregistrement du domaine</td><td>L’enregistrement du domaine example.co.jp court jusqu’au 31/03/2028, soit encore 478 jour(s).</td></tr><tr><td class="item-title">Verrou de transfert du domaine</td><td>Un verrou de transfert est activé sur le domaine example.co.jp.</td></tr><tr><td class="item-title">Secrets dans le code source de la page</td><td>Aucun motif connu de secret n’a été trouvé dans la page récupérée.</td></tr><tr><td class="item-title">Messages d’erreur et sorties de débogage</td><td>Aucun message d’erreur ni aucune sortie de débogage n’ont été trouvés dans la page récupérée.</td></tr></tbody></table></div></section>
+<section id="not-applicable"><h2>Non applicable</h2><div class="wide"><table><thead><tr><th style="width:34%">Contrôle</th><th>Résultat</th></tr></thead><tbody><tr><td class="item-title">Alias DNS orphelin (CNAME)</td><td>L’hôte n’est pas un alias DNS.</td></tr></tbody></table></div></section>
+<section id="scope">
+<h2>Périmètre et limites</h2>
+<p>Ce rapport décrit la configuration du site web en matière de sécurité, telle qu’elle peut être observée publiquement depuis Internet. Il a été réalisé en consultant les enregistrements DNS, en établissant des connexions TLS et en effectuant un petit nombre de requêtes web ordinaires. Aucune tentative d’authentification n’a été effectuée, aucune vulnérabilité n’a été exploitée et rien n’a été modifié sur le site web.</p>
+<ul class="limits"><li>Il ne s’agit ni d’un test d’intrusion ni d’une analyse de vulnérabilités. Les failles applicatives telles que les injections SQL, les défauts de contrôle d’accès ou les erreurs de logique métier n’entrent pas dans son périmètre.</li><li>Seule la page située à l’adresse indiquée ci-dessus (après redirections) a été examinée, et non l’ensemble du site.</li><li>Les résultats reflètent la situation au moment du contrôle, vue depuis l’emplacement réseau d’où il a été lancé ; les réseaux de diffusion de contenu (CDN) et les pare-feu peuvent répondre différemment ailleurs.</li><li>Les versions logicielles sont déduites de ce que le site annonce. Les éditeurs corrigent parfois des problèmes de sécurité sans changer le numéro de version ; les constats fondés sur la version sont donc classés comme risques potentiels à confirmer.</li><li>Un résultat sans constat ne signifie pas que le site web est sécurisé ; il signifie qu’aucun problème n’a été relevé parmi les points contrôlés.</li></ul>
+
+<h3>Classification des résultats</h3>
+<dl class="legend"><dt><span class="pill pill--issue">Problème confirmé</span></dt><dd>Défaut de configuration confirmé par des éléments de preuve directs.</dd><dt><span class="pill pill--risk">Risque potentiel</span></dt><dd>Les éléments de preuve indiquent un problème possible, qui ne peut pas être confirmé de l’extérieur.</dd><dt><span class="pill pill--recommendation">Recommandation</span></dt><dd>Mesure de durcissement qu’il est utile d’adopter ; son absence ne constitue pas en soi une vulnérabilité.</dd><dt><span class="pill pill--unverified">Vérification impossible</span></dt><dd>Le contrôle n’a pas permis de conclure (par exemple, les données n’étaient pas disponibles).</dd><dt><span class="pill pill--info">Information</span></dt><dd>Observation neutre, indiquée à titre de contexte.</dd><dt><span class="pill pill--pass">Conforme</span></dt><dd>Point contrôlé, sans anomalie constatée.</dd><dt><span class="pill pill--not_applicable">Non applicable</span></dt><dd>Le contrôle ne s’applique pas à ce site web.</dd></dl>
+<h3>Priorité</h3>
+<dl class="legend"><dt><span class="prio prio--P1">P1</span> À traiter immédiatement</dt><dd>Les visiteurs ou l’entreprise sont exposés dès aujourd’hui. À corriger dès que possible.</dd><dt><span class="prio prio--P2">P2</span> À planifier prochainement</dt><dd>À planifier dans les prochaines semaines.</dd><dt><span class="prio prio--P3">P3</span> À traiter à l’occasion</dt><dd>À améliorer lors de la prochaine opération de maintenance.</dd></dl>
+</section>
+<footer><p>Ce rapport est fourni à titre d’information. Il repose uniquement sur la configuration observable publiquement et ne garantit pas la sécurité du site web.</p><p>Les valeurs des éléments de preuve sont citées telles que relevées sur le site contrôlé et dans les registres publics.</p><p>Généré avec web-security-audit 0.1.0</p></footer>
+</div>
+</body>
+</html>
