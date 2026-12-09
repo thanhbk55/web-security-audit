@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 300" width="1060" height="300" font-family="'Hiragino Sans','Yu Gothic','Noto Sans JP',Meiryo,sans-serif" role="img" aria-label="エージェントに依頼 → wsa CLI → result.json → レポート">
+  <rect width="1060" height="300" rx="16" fill="#f7f9fc"/>
+  
+  <rect x="16" y="60" width="214" height="120" rx="12" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <text x="123" y="94" text-anchor="middle" font-size="19" font-weight="700" fill="#17212f">エージェントに依頼</text>
+  <text x="123" y="120" text-anchor="middle" font-size="13.5" fill="#4a5868">Claude Code、Codex など</text><text x="123" y="140" text-anchor="middle" font-size="13.5" fill="#4a5868">Agent Skills 対応エージェント</text>
+  <text x="123" y="208" text-anchor="middle" font-size="12.5" fill="#5a6575">CLI の直接実行や CI でも利用可能</text>
+  <path d="M230 120H268" stroke="#1d4f7c" stroke-width="2.5"/><path d="M266 114L276 120L266 126Z" fill="#1d4f7c"/>
+  
+  <rect x="276" y="60" width="230" height="120" rx="12" fill="#1d4f7c" stroke="#1d4f7c" stroke-width="1.5"/>
+  <text x="391" y="94" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">wsa CLI</text>
+  <text x="391" y="120" text-anchor="middle" font-size="13.5" fill="#d6e4f2">DNS の参照、TLS 接続 1 回、</text><text x="391" y="140" text-anchor="middle" font-size="13.5" fill="#d6e4f2">通常の Web リクエスト数回</text>
+  <text x="391" y="208" text-anchor="middle" font-size="12.5" fill="#5a6575">公開情報のみ · 判定に AI は不使用</text>
+  <path d="M506 120H540" stroke="#1d4f7c" stroke-width="2.5"/><path d="M538 114L548 120L538 126Z" fill="#1d4f7c"/>
+  
+  <rect x="548" y="60" width="200" height="120" rx="12" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <text x="648" y="94" text-anchor="middle" font-size="19" font-weight="700" fill="#17212f">result.json</text>
+  <text x="648" y="120" text-anchor="middle" font-size="13.5" fill="#4a5868">41 項目それぞれの根拠、</text><text x="648" y="140" text-anchor="middle" font-size="13.5" fill="#4a5868">分類、参考資料</text>
+  <text x="648" y="208" text-anchor="middle" font-size="12.5" fill="#5a6575">次回の比較のために保存</text>
+  <path d="M748 120H782" stroke="#1d4f7c" stroke-width="2.5"/><path d="M780 114L790 120L780 126Z" fill="#1d4f7c"/>
+  <text x="917" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#17212f">レポート</text>
+  <rect x="790" y="34" width="254" height="39" rx="8" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <rect x="790" y="34" width="6" height="39" rx="3" fill="#1d4f7c"/>
+  <text x="808" y="59" font-size="14.5" font-weight="700" fill="#17212f" font-family="ui-monospace,Menlo,Consolas,monospace">full</text>
+  <text x="1032" y="59" text-anchor="end" font-size="12.5" fill="#5a6575">詳細な記録</text><rect x="790" y="81" width="254" height="39" rx="8" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <rect x="790" y="81" width="6" height="39" rx="3" fill="#1a5fb4"/>
+  <text x="808" y="106" font-size="14.5" font-weight="700" fill="#17212f" font-family="ui-monospace,Menlo,Consolas,monospace">executive</text>
+  <text x="1032" y="106" text-anchor="end" font-size="12.5" fill="#5a6575">お客様向け</text><rect x="790" y="128" width="254" height="39" rx="8" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <rect x="790" y="128" width="6" height="39" rx="3" fill="#0b6b43"/>
+  <text x="808" y="153" font-size="14.5" font-weight="700" fill="#17212f" font-family="ui-monospace,Menlo,Consolas,monospace">checklist</text>
+  <text x="1032" y="153" text-anchor="end" font-size="12.5" fill="#5a6575">開発者向け</text><rect x="790" y="175" width="254" height="39" rx="8" fill="#fff" stroke="#c9d6e3" stroke-width="1.5"/>
+  <rect x="790" y="175" width="6" height="39" rx="3" fill="#b54708"/>
+  <text x="808" y="200" font-size="14.5" font-weight="700" fill="#17212f" font-family="ui-monospace,Menlo,Consolas,monospace">periodic</text>
+  <text x="1032" y="200" text-anchor="end" font-size="12.5" fill="#5a6575">月次報告</text>
+  <text x="917" y="244" text-anchor="middle" font-size="12.5" fill="#5a6575">8 言語 · HTML、Markdown、CSV</text>
+  <text x="530" y="282" text-anchor="middle" font-size="12" fill="#8592a3">web-security-audit</text>
+</svg>

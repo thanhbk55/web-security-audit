@@ -19,13 +19,16 @@ It checks the externally visible security configuration of a website and writes 
 </div>
 
 <p align="center">
-  <a href="https://thanhbk55.github.io/web-security-audit/demo/full.en.html"><img src="docs/images/template-full.en.webp" width="760" alt="The first page of a full report: overall status, counts by classification, analyst comments and prioritised actions."></a>
+  <a href="https://thanhbk55.github.io/web-security-audit/#templates"><img src="docs/images/demo.en.webp" width="820" alt="Live preview on the demo site, switching between the four report templates and several report languages."></a>
+  <br><sub>One check, four documents, eight languages. <a href="https://thanhbk55.github.io/web-security-audit/#templates">Try the live preview</a>.</sub>
 </p>
 
 > [!IMPORTANT]
 > Use it only on websites you own or are authorised to check. It is an external configuration check, not a penetration test, and it never claims that a site "is secure".
 
 ## Quick start
+
+<p align="center"><img src="docs/images/how-it-works.en.svg" width="900" alt="How it works: ask your agent (or run the CLI) → the wsa CLI reads DNS, one TLS handshake and a few ordinary web requests → result.json with 41 checks, evidence and references → reports: full, executive, checklist, periodic, in 8 languages."></p>
 
 **1. Install the skill** (Claude Code, Codex and other agents; [other ways](#install)):
 
@@ -66,6 +69,8 @@ example.com
 ```
 
 Open the `.html` file in a browser. It is one self-contained file that prints cleanly to PDF.
+
+<p align="center"><a href="https://thanhbk55.github.io/web-security-audit/demo/full.en.html"><img src="docs/images/template-full.en.webp" width="680" alt="The first page of a full report: overall status, counts by classification, analyst comments and prioritised actions."></a></p>
 
 ## Choose a report template
 
@@ -121,7 +126,11 @@ wsa audit --input sites.csv --format json,md,html,csv --lang ja
 
 Lists can be CSV (`url,label,dkim_selector`; see [examples/sites.csv](examples/sites.csv)), JSON or plain text. Each site gets its own reports, and an overview shows the sites that need attention first, the issues most sites share, and the certificates and domains that expire soon ([sample](https://thanhbk55.github.io/web-security-audit/demo/batch.en.html)). Every run is kept under `wsa-results/<host>/<timestamp>/`, so the next report says what was **resolved**, what is **new** and what **changed**. Nothing is uploaded anywhere.
 
+<p align="center"><a href="https://thanhbk55.github.io/web-security-audit/demo/batch.en.html"><img src="docs/images/batch.en.webp" width="680" alt="Multi-site summary: totals, the most common action items across sites, and certificate and domain expiry per site."></a></p>
+
 ## Report languages
+
+<p align="center"><img src="docs/images/languages.webp" width="900" alt="The same report in English, Japanese, Vietnamese, Korean, Simplified Chinese, Spanish, French and German."></p>
 
 | | `--lang` | Sample | | `--lang` | Sample |
 | --- | --- | --- | --- | --- | --- |
@@ -283,7 +292,7 @@ npm run site       # build the project site into _site/
 npm run docs       # regenerate references/checks.md
 ```
 
-There are no runtime or development dependencies, so there is nothing to install and no third-party licence to track. `npm run previews` regenerates the images in `docs/images/` and is the only script that needs extra software (headless Chrome and ImageMagick).
+There are no runtime or development dependencies, so there is nothing to install and no third-party licence to track. `npm run previews` regenerates the images in `docs/images/` (screenshots, the animation, the language grid and the diagram) and is the only script that needs extra software (headless Chrome and ImageMagick).
 
 ## Licence
 

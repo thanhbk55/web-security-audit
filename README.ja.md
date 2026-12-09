@@ -19,13 +19,16 @@ Webサイトの外部から確認できるセキュリティ設定を診断し�
 </div>
 
 <p align="center">
-  <a href="https://thanhbk55.github.io/web-security-audit/demo/full.ja.html"><img src="docs/images/template-full.ja.webp" width="760" alt="詳細版レポートの1ページ目。総評、分類ごとの件数、担当者コメント、優先度順の対応事項。"></a>
+  <a href="https://thanhbk55.github.io/web-security-audit/ja/#templates"><img src="docs/images/demo.ja.webp" width="820" alt="デモサイトのライブプレビュー。4種類のテンプレートと複数の言語を切り替えている様子。"></a>
+  <br><sub>1回の診断から、4種類の文書を8言語で。<a href="https://thanhbk55.github.io/web-security-audit/ja/#templates">ライブプレビューを試す</a></sub>
 </p>
 
 > [!IMPORTANT]
 > ご自身が所有している、または診断の許可を得ている Webサイトにのみ使用してください。本ツールは外部から確認できる設定の診断であり、ペネトレーションテストではありません。また、サイトが「安全である」と保証することはありません。
 
 ## はじめ方
+
+<p align="center"><img src="docs/images/how-it-works.ja.svg" width="900" alt="仕組み：エージェントに依頼（または CLI を実行）→ wsa CLI が DNS、TLS 接続、通常の Web リクエストで確認 → 41 項目の根拠と参考資料を含む result.json → full、executive、checklist、periodic のレポートを 8 言語で作成。"></p>
 
 **1. スキルをインストール**（Claude Code、Codex など。[ほかの方法](#インストール)）
 
@@ -65,6 +68,8 @@ example.co.jp
 ```
 
 `.html` ファイルをブラウザーで開いてください。単一ファイルで完結しており、ブラウザーの印刷機能でそのまま PDF にできます。
+
+<p align="center"><a href="https://thanhbk55.github.io/web-security-audit/demo/full.ja.html"><img src="docs/images/template-full.ja.webp" width="680" alt="詳細版レポートの1ページ目。総評、分類ごとの件数、担当者コメント、優先度順の対応事項。"></a></p>
 
 ## レポートのテンプレートを選ぶ
 
@@ -120,7 +125,11 @@ wsa audit --input sites.csv --format json,md,html,csv --lang ja
 
 サイトのリストは、CSV（`url,label,dkim_selector`。`ドメイン`、`顧客名` などの日本語ヘッダーにも対応。例：[examples/sites.csv](examples/sites.csv)）、JSON、テキストで指定できます。サイトごとのレポートに加え、対応が必要なサイト、多くのサイトに共通する課題、期限が近い証明書とドメインをまとめたサマリーを作成します（[サンプル](https://thanhbk55.github.io/web-security-audit/demo/batch.ja.html)）。結果は毎回 `wsa-results/<ホスト名>/<日時>/` に保存され、次回のレポートには**解消**・**新規**・**変化**した項目が記載されます。データが外部に送信されることはありません。
 
+<p align="center"><a href="https://thanhbk55.github.io/web-security-audit/demo/batch.ja.html"><img src="docs/images/batch.ja.webp" width="680" alt="複数サイトのサマリー。合計件数、サイトに共通する主な対応事項、サイトごとの証明書とドメインの有効期限。"></a></p>
+
 ## レポートの言語
+
+<p align="center"><img src="docs/images/languages.webp" width="900" alt="同じレポートを英語、日本語、ベトナム語、韓国語、中国語（簡体字）、スペイン語、フランス語、ドイツ語で表示したもの。"></p>
 
 | | `--lang` | サンプル | | `--lang` | サンプル |
 | --- | --- | --- | --- | --- | --- |
@@ -282,7 +291,7 @@ npm run site       # プロジェクトサイトを _site/ に作成
 npm run docs       # references/checks.md を再生成
 ```
 
-実行時・開発時とも依存パッケージはありません。インストール作業や、第三者ライセンスの管理は不要です。`npm run previews` は `docs/images/` の画像を再生成するスクリプトで、これだけは追加のソフトウェア（ヘッドレス Chrome と ImageMagick）が必要です。
+実行時・開発時とも依存パッケージはありません。インストール作業や、第三者ライセンスの管理は不要です。`npm run previews` は `docs/images/` の画像（スクリーンショット、アニメーション、言語一覧、構成図）を再生成するスクリプトで、これだけは追加のソフトウェア（ヘッドレス Chrome と ImageMagick）が必要です。
 
 ## ライセンス
 
